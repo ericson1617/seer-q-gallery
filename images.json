@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/不破帝·南霜.png",
+  "title": "不破帝·南霜",
+  "category": "角色",
+  "bytes": 2098517,
+  "v": "1b7ad860",
+  "added": 1795923452666
+ },
+ {
   "src": "images/角色/西塔倫（皮膚1）.png",
   "title": "西塔倫（皮膚1）",
   "category": "角色",
   "bytes": 2283047,
   "v": "22e5af93",
-  "added": 1795872084624
+  "added": 1795872090000
  },
  {
   "src": "images/角色/聖諭邪魘.png",
