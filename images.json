@@ -1,11 +1,27 @@
 [
  {
+  "src": "images/角色/庫拉塔克.png",
+  "title": "庫拉塔克",
+  "category": "角色",
+  "bytes": 2210034,
+  "v": "914407dd",
+  "added": 1795923516254
+ },
+ {
+  "src": "images/角色/不滅地威·薩瑞卡.png",
+  "title": "不滅地威·薩瑞卡",
+  "category": "角色",
+  "bytes": 1579443,
+  "v": "c95361bb",
+  "added": 1795923516251
+ },
+ {
   "src": "images/角色/不破帝·南霜.png",
   "title": "不破帝·南霜",
   "category": "角色",
   "bytes": 2098517,
   "v": "1b7ad860",
-  "added": 1795923452666
+  "added": 1795923457000
  },
  {
   "src": "images/角色/西塔倫（皮膚1）.png",
