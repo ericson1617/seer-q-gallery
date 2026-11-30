@@ -210,6 +210,9 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
   const url = (src) => src.split('/').map(encodeURIComponent).join('/');
   // 加上版本碼，圖片換新時瀏覽器才不會顯示舊的快取
   const vurl = (p) => url(p.src) + (p.v ? '?v=' + p.v : '');
+  // 縮圖（圖片牆）與中尺寸圖（放大預覽）；沒有就用原圖
+  const small = (p) => p.s || vurl(p);
+  const medium = (p) => p.m || vurl(p);
 
   function toast(msg) {
     const t = $('toast'); t.textContent = msg; t.hidden = false;
@@ -233,7 +236,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     $('grid').innerHTML = shown.map((p, i) => `
       <figure class="card">
         <button class="open" data-i="${i}" aria-label="放大查看 ${esc(p.title)}">
-          <img src="${esc(vurl(p))}" alt="${esc(p.title)}" loading="lazy" decoding="async">
+          <img src="${esc(small(p))}" alt="${esc(p.title)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
         </button>
         ${now - p.added < NEW_MS ? '<span class="new">NEW</span>' : ''}
         <figcaption class="meta">
@@ -251,10 +254,12 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     current = (i + shown.length) % shown.length;
     const p = shown[current];
     const img = $('lb-img');
-    img.src = vurl(p); img.alt = p.title;
+    img.src = medium(p); img.alt = p.title;
+    // 預先載入下一張的預覽圖
+    if (shown.length > 1) { const nx = new Image(); nx.src = medium(shown[(current + 1) % shown.length]); }
     $('lb-name').textContent = p.title;
     $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${size(p.bytes)}`;
-    img.onload = () => { $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${img.naturalWidth} × ${img.naturalHeight} px · ${size(p.bytes)}`; };
+    img.onload = () => { $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${p.w || img.naturalWidth} × ${p.h || img.naturalHeight} px · ${size(p.bytes)}`; };
     const dl = $('lb-dl'); dl.href = vurl(p); dl.setAttribute('download', fileName(p.src));
     $('lb').hidden = false; document.body.style.overflow = 'hidden';
     history.replaceState(null, '', '#' + idOf(p.src));

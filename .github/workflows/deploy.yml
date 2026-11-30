@@ -26,6 +26,11 @@ jobs:
           node-version: 22
       - name: 產生圖片清單
         run: node scripts/build-manifest.js
+      - name: 產生縮圖（讓網站載入更快）
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.33.5
+          node scripts/build-thumbs.js
+          rm -rf node_modules
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
