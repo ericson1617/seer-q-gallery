@@ -112,7 +112,7 @@ main .wrap { padding-block: 24px 48px; }
 .empty b { display: block; color: var(--ink); font-size: 18px; }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
 /* 預覽視窗 */
 .lb { position: fixed; inset: 0; z-index: 20; background: var(--shade); display: grid; grid-template-rows: auto 1fr auto; color: #F2F7FA;
@@ -138,6 +138,29 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--bg); padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
 @media (max-width: 560px) { .lb-stage { padding: 0 8px; } .nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+/* 許願池 */
+.wish-fab { position: fixed; z-index: 15; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 16px;
+  padding: 12px 20px 12px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 6px 20px rgba(20, 27, 93, .35), 0 0 0 3px var(--band); }
+.wish-fab:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.wish-fab .star { font-size: 20px; line-height: 1; animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
+.wish { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.wish-card { width: min(560px, 100%); max-height: 100%; display: grid; grid-template-rows: auto 1fr; background: var(--surface); color: var(--ink);
+  border-radius: 22px; overflow: hidden; border: 3px solid var(--accent); }
+.wish-head { position: relative; background: var(--band); color: var(--band-ink); padding: 18px 56px 16px 20px; }
+.wish-head h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.wish-head h2 span { color: var(--accent); }
+.wish-head p { margin: 4px 0 0; color: #C9D2F0; font-size: 14px; }
+.wish-head .icon-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; }
+.wish-body { min-height: 0; overflow: auto; background: #fff; }
+.wish-alt { margin: 0; padding: 8px 16px; font-size: 13px; color: #5B6B7B; background: #F4F7FB; border-bottom: 1px solid #E2E8F0; }
+.wish-alt a { color: #141B5D; font-weight: 700; }
+.wish-body iframe { display: block; width: 100%; height: 560px; border: 0; }
+@media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } }
 </style>
 </head>
 <body>
@@ -198,6 +221,17 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
   <div class="lb-bottom">
     <a class="btn primary" id="lb-dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載原圖</a>
     <button class="btn ghost" id="lb-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>複製分享連結</button>
+  </div>
+</div>
+<button class="wish-fab" id="wish-open" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池</button>
+<div class="wish" id="wish" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
+  <div class="wish-card">
+    <div class="wish-head">
+      <h2 id="wish-title">🌟 <span>許願池</span></h2>
+      <p>想看阿光畫哪隻精靈的Q版？寫下你的願望吧！</p>
+      <button class="icon-btn" id="wish-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="wish-body"><p class="wish-alt">表單沒出現？<a href="https://form.jotform.com/263335084050046" target="_blank" rel="noopener">點這裡在新分頁許願</a></p><iframe id="wish-frame" title="許願池表單" data-src="https://form.jotform.com/263335084050046" loading="lazy"></iframe></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -334,6 +368,19 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
       } catch (e) { /* 換下一個服務 */ }
     }
   })();
+
+
+  // 許願池：點按鈕才載入表單
+  function openWish() {
+    const f = $('wish-frame'); if (!f.src) f.src = f.dataset.src;
+    $('wish').hidden = false; document.body.style.overflow = 'hidden'; $('wish-close').focus({ preventScroll: true });
+  }
+  function closeWish() { $('wish').hidden = true; if ($('lb').hidden) document.body.style.overflow = ''; $('wish-open').focus({ preventScroll: true }); }
+  $('wish-open').onclick = openWish;
+  $('wish-close').onclick = closeWish;
+  $('wish').addEventListener('click', (e) => { if (e.target.id === 'wish') closeWish(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('wish').hidden) closeWish(); });
+  if (location.hash === '#wish') openWish();
 
   // 頁首的小星星
   const cv = $('stars'), ctx = cv.getContext('2d');
