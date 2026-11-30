@@ -352,6 +352,9 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
 
   // 瀏覽次數（免費計數服務；兩個都失敗就不顯示）
   const NS = 'ericson1617-seer-q-gallery', KEY = 'visits';
+  // 每日計數（台灣時間），給阿光查「某天有幾次瀏覽」
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '');
+  fetch(`https://abacus.jasoncameron.dev/hit/${NS}/day-${day}`).catch(() => {});
   const counters = [
     () => fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`).then((r) => r.json()).then((d) => d.value),
     () => fetch(`https://api.counterapi.dev/v1/${NS}/${KEY}/up`).then((r) => r.json()).then((d) => d.count),

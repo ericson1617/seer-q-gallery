@@ -1,0 +1,30 @@
+name: 查詢瀏覽次數
+
+# 手動執行：查某一天（台灣時間，預設今天）的瀏覽次數與累計次數，結果顯示在執行紀錄裡
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '要查詢的日期（YYYYMMDD，台灣時間；留空＝今天）'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 查詢瀏覽次數
+        env:
+          NS: ericson1617-seer-q-gallery
+          INPUT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          get() { curl -s --max-time 15 "https://abacus.jasoncameron.dev/get/$NS/$1" | python3 -c 'import sys,json
+          try: print(json.load(sys.stdin).get("value",0))
+          except Exception: print(0)'; }
+          D=${INPUT_DATE:-$(TZ=Asia/Taipei date +%Y%m%d)}
+          DAY=$(get "day-$D"); TOTAL=$(get visits)
+          echo "VISITS_RESULT date=$D day=$DAY total=$TOTAL"
+          echo "### $D：當天 $DAY 次瀏覽，累計 $TOTAL 次" >> "$GITHUB_STEP_SUMMARY"
