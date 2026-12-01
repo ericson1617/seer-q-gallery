@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/混元天尊（荒神融合）.png",
+  "title": "混元天尊（荒神融合）",
+  "category": "角色",
+  "bytes": 1847105,
+  "v": "ac3d2a25",
+  "added": 1796089263063
+ },
+ {
   "src": "images/角色/辛.png",
   "title": "辛",
   "category": "角色",
   "bytes": 1951423,
   "v": "6789cbfa",
-  "added": 1796088855878
+  "added": 1796088870000
  },
  {
   "src": "images/角色/弒序神羅（皮膚1）.png",
