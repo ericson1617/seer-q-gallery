@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/星光·麗莎布布.png",
+  "title": "星光·麗莎布布",
+  "category": "角色",
+  "bytes": 1520370,
+  "v": "efc9e777",
+  "added": 1796130322270
+ },
+ {
   "src": "images/角色/星光·艾歐麗婭.png",
   "title": "星光·艾歐麗婭",
   "category": "角色",
   "bytes": 2297723,
   "v": "dbfd7e60",
-  "added": 1796116320096
+  "added": 1796116343000
  },
  {
   "src": "images/角色/艾歐麗婭.png",
