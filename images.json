@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/艾歐麗婭.png",
+  "title": "艾歐麗婭",
+  "category": "角色",
+  "bytes": 2037415,
+  "v": "5ee02f65",
+  "added": 1796116174517
+ },
+ {
   "src": "images/角色/妙時天女.png",
   "title": "妙時天女",
   "category": "角色",
   "bytes": 2698437,
   "v": "860edbb4",
-  "added": 1796115847443
+  "added": 1796115866000
  },
  {
   "src": "images/角色/帕姵特.png",
@@ -13,7 +21,7 @@
   "category": "角色",
   "bytes": 1603119,
   "v": "268027f0",
-  "added": 1796115847441
+  "added": 1796115866000
  },
  {
   "src": "images/角色/薇爾詩.png",
