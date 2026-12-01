@@ -13,37 +13,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 /* Layout: 星空色帶的頁首 + 分類膠囊列 + 瀑布流圖片牆 + 全螢幕預覽 */
+/* 整站是一片星空：頁首的深藍延伸到整個背景，圖卡像一顆顆流星 */
 :root {
-  --bg: #EEF4F7;
-  --surface: #FFFFFF;
-  --ink: #1B2A3A;
-  --muted: #5B6B7B;
-  --line: #D5E1E8;
-  --accent: #F2B21B;
+  --bg: #0D1147;
+  --sky-top: #141B5D;
+  --sky-bottom: #090A2C;
+  --surface: #1B2370;
+  --ink: #EEF2FF;
+  --muted: #A9B4E0;
+  --line: rgba(160, 175, 255, .2);
+  --accent: #F6BE3A;
   --accent-ink: #1B1440;
-  --teal: #1F9E90;
   --band: #141B5D;
   --band-ink: #F2F7FA;
-  --shade: rgba(16, 28, 42, .88);
+  --shade: rgba(5, 7, 28, .9);
   --font: "Zen Maru Gothic", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
   --r: 18px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1823; --surface: #172535; --ink: #E7EFF4; --muted: #9DB0C0; --line: #24384C;
-    --accent: #F6BE3A; --accent-ink: #1B1440; --teal: #4CD2C1; --band: #141B5D; --band-ink: #F2F7FA;
-    --shade: rgba(4, 9, 14, .92); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1823; --surface: #172535; --ink: #E7EFF4; --muted: #9DB0C0; --line: #24384C;
-  --accent: #F6BE3A; --accent-ink: #1B1440; --teal: #4CD2C1; --band: #141B5D; --band-ink: #F2F7FA;
-  --shade: rgba(4, 9, 14, .92); color-scheme: dark;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky-bottom); }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -51,9 +43,9 @@ button, a { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* 頁首 */
-.hero { position: relative; overflow: hidden; background: var(--band); color: var(--band-ink);
+.hero { position: relative; overflow: hidden; color: var(--band-ink);
+  background: linear-gradient(180deg, var(--band) 0, var(--band) 62%, rgba(20, 27, 93, 0) 100%);
   margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .banner { position: relative; display: block; width: 100%; height: auto; max-width: 1672px; margin: 0 auto; aspect-ratio: 1672 / 371; object-fit: cover; }
 .hero .wrap { position: relative; padding-block: clamp(14px, 2.5vw, 24px) 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 20px; }
 .brand { display: flex; align-items: center; gap: 18px; min-width: 0; }
@@ -77,17 +69,17 @@ footer a { color: inherit; font-weight: 700; }
 .stats small { color: #C9D2F0; font-size: 12px; letter-spacing: .08em; }
 
 /* 工具列 */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(13, 17, 71, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
 .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 12px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; padding: 2px; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.chip { flex: none; border: 2px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .chip:hover { border-color: var(--accent); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .chip i { font-style: normal; opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .search { flex: 0 1 240px; min-width: 0; position: relative; }
-.search input { width: 100%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 36px; font: inherit; font-size: 14px; }
+.search input { width: 100%; border: 2px solid var(--line); background: rgba(255, 255, 255, .06); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 36px; font: inherit; font-size: 14px; }
 .search input:focus { outline: none; border-color: var(--accent); }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
 @media (max-width: 560px) { .search { flex: 1 1 100%; order: -1; } }
@@ -95,17 +87,37 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* 圖片牆 */
 main .wrap { padding-block: 24px 48px; }
-.grid { columns: 4 240px; column-gap: 16px; }
-.card { break-inside: avoid; margin: 0 0 16px; background: var(--surface); border-radius: var(--r); overflow: hidden; border: 2px solid var(--line); position: relative; transition: transform .18s ease, border-color .18s ease; }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.card button.open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.card img { display: block; width: 100%; height: auto; background: var(--line); min-height: 80px; }
+.grid { columns: 4 240px; column-gap: 18px; }
+/* 圖卡＝流星：右上角拖著一條金色尾巴，捲動到時從右上方落下 */
+.card { break-inside: avoid; margin: 0 0 20px; position: relative; border-radius: var(--r); border: 1.5px solid var(--line);
+  background: linear-gradient(165deg, rgba(58, 72, 185, .5), rgba(16, 20, 74, .88));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card::before { content: ""; position: absolute; left: calc(100% - 8px); top: 6px; width: 210px; height: 5px; border-radius: 5px; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 240, 190, 1), rgba(246, 190, 58, .55) 30%, rgba(130, 150, 255, 0));
+  filter: drop-shadow(0 0 6px rgba(246, 190, 58, .8)); transform-origin: 0 50%; transform: rotate(-40deg) scaleX(0); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
+.card::after { content: ""; position: absolute; right: -6px; top: -6px; width: 16px; height: 16px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0, #FFE9A8 35%, rgba(246, 190, 58, 0) 70%); opacity: 0; transition: opacity .4s ease; }
+.card.land { z-index: 2; }
+.card:hover { z-index: 4; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 0 0 1px rgba(246, 190, 58, .4), 0 10px 30px rgba(246, 190, 58, .22); }
+.card:hover::before { opacity: .9; transform: rotate(-40deg) scaleX(.75); }
+.card:hover::after { opacity: 1; }
+.card.pending { opacity: 0; transform: translate(90px, -90px) scale(.92); }
+.card.land { animation: fall .9s cubic-bezier(.2, .75, .25, 1) backwards; }
+.card.land::before { animation: tail .9s ease-out backwards; animation-delay: inherit; }
+.card.land::after { animation: head .9s ease-out backwards; animation-delay: inherit; }
+@keyframes fall { from { opacity: 0; transform: translate(90px, -90px) scale(.92); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes tail { from { opacity: 1; transform: rotate(-40deg) scaleX(1); } 70% { opacity: .8; transform: rotate(-40deg) scaleX(.6); } to { opacity: 0; transform: rotate(-40deg) scaleX(0); } }
+@keyframes head { from { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; } }
+.card button.open { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; border-radius: var(--r) var(--r) 0 0; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(130, 150, 255, .28), rgba(130, 150, 255, 0) 70%); }
+.card img { display: block; width: 100%; height: auto; min-height: 80px; }
 .card .meta { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; }
 .card .meta div { flex: 1; min-width: 0; }
 .card h3 { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card small { color: var(--muted); font-size: 12px; }
 .card .new { position: absolute; top: 10px; left: 10px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px; letter-spacing: .06em; }
-.dl { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--bg); color: var(--ink); text-decoration: none; border: 2px solid transparent; }
+.dl { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .08); color: var(--ink); text-decoration: none; border: 2px solid transparent; }
 .dl:hover { background: var(--accent); color: var(--accent-ink); }
 .dl svg { width: 18px; height: 18px; }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; }
@@ -137,14 +149,31 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
 .btn:hover { filter: brightness(1.08); }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--bg); padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
 @media (max-width: 560px) { .lb-stage { padding: 0 8px; } .nav { display: none; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } .card.land, .card.land::before, .card.land::after { animation: none; } }
 
 /* 許願池 */
-.wish-fab { position: fixed; z-index: 15; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 16px;
+.fabs { position: fixed; z-index: 15; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.wish-fab { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 16px;
   padding: 12px 20px 12px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
   box-shadow: 0 6px 20px rgba(20, 27, 93, .35), 0 0 0 3px var(--band); }
 .wish-fab:hover { filter: brightness(1.06); transform: translateY(-2px); }
+/* 籤筒（每日一抽）：固定在畫面右側中上方，捲動時會跟著晃 */
+.tube { position: fixed; z-index: 14; right: calc(10px + env(safe-area-inset-right, 0px)); top: 34vh; width: 78px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit;
+  display: grid; justify-items: center; gap: 2px; -webkit-tap-highlight-color: transparent; }
+.tube svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.tube .sticks { transform-origin: 40px 60px; transform-box: view-box; }
+.tube .pop { transform-box: view-box; opacity: 0; }
+.tube .label { background: var(--band); color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 13px; font-weight: 900; white-space: nowrap; }
+.tube .dot { position: absolute; top: 24px; right: 6px; width: 14px; height: 14px; border-radius: 50%; background: #FF4D5E; border: 2px solid var(--band); }
+.tube:hover svg { filter: drop-shadow(0 0 12px rgba(246, 190, 58, .6)) drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.tube.shaking svg { animation: rattle .9s ease-in-out; }
+.tube.shaking .sticks { animation: jump .15s ease-in-out 6 alternate; }
+.tube.shaking .pop { animation: popout .9s ease-out forwards; }
+@keyframes rattle { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-12deg); } 60% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
+@keyframes jump { to { transform: translateY(-4px); } }
+@keyframes popout { 0%, 55% { opacity: 0; transform: translateY(0); } 70% { opacity: 1; } 100% { opacity: 1; transform: translateY(-34px) rotate(8deg); } }
+@media (max-width: 600px) { .tube { width: 62px; right: calc(4px + env(safe-area-inset-right, 0px)); } .tube .label { font-size: 12px; padding: 0 7px; } .tube .dot { top: 18px; right: 4px; } }
 .wish-fab .star { font-size: 20px; line-height: 1; animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
 .wish { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
@@ -160,13 +189,55 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
 .wish-alt { margin: 0; padding: 8px 16px; font-size: 13px; color: #5B6B7B; background: #F4F7FB; border-bottom: 1px solid #E2E8F0; }
 .wish-alt a { color: #141B5D; font-weight: 700; }
 .wish-body iframe { display: block; width: 100%; height: 560px; border: 0; }
-@media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } .tube.shaking svg, .tube.shaking .sticks { animation: none; } }
+
+/* 每日一抽 */
+.draw { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.draw-card { position: relative; width: min(420px, 100%); max-height: 100%; overflow: auto; text-align: center; color: var(--band-ink);
+  background: radial-gradient(circle at 50% 0, #2C379A, #121860 72%); border: 3px solid var(--accent); border-radius: 22px; padding: 20px 18px 22px; }
+.draw-card > .icon-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; }
+.draw-card h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.draw-card h2 span { color: var(--accent); }
+.draw-hint { margin: 2px 0 16px; color: #C9D2F0; font-size: 14px; }
+.flip { display: block; width: min(240px, 62vw); aspect-ratio: 3 / 4; margin: 0 auto; padding: 0; border: 0; background: none; perspective: 1000px; cursor: pointer; font: inherit; color: inherit; }
+.flip:disabled { cursor: default; }
+.flip-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3, 1.25, .5, 1); }
+.flip.on .flip-inner { transform: rotateY(180deg); }
+.flip.instant .flip-inner { transition: none; }
+.face { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; border: 3px solid var(--accent); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.face.back { display: grid; place-content: center; gap: 6px; color: var(--accent);
+  background: radial-gradient(circle at 50% 45%, rgba(246, 190, 58, .25), rgba(246, 190, 58, 0) 55%),
+    radial-gradient(circle at 20% 20%, #fff 0 1px, transparent 2px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 60%, #C9D2F0 0 1px, transparent 2px) 0 0 / 34px 34px, var(--band); }
+.face.back .big { font-size: 64px; line-height: 1; animation: twinkle 2.4s ease-in-out infinite; }
+.face.back b { font-size: 18px; font-weight: 900; }
+.face.back small { color: #C9D2F0; font-size: 13px; }
+.face.back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); background-size: 250% 100%; animation: shine 2.8s ease-in-out infinite; }
+@keyframes shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+.flip.shake .flip-inner { animation: shake .5s ease-in-out; }
+@keyframes shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-4deg) scale(1.03); } 40% { transform: rotate(4deg) scale(1.05); } 60% { transform: rotate(-3deg) scale(1.05); } 80% { transform: rotate(2deg) scale(1.03); } }
+.face.front { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(circle at 50% 42%, #4352C8, #151B66 75%); }
+.face.front img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+.face.front b { display: block; padding: 7px 8px; background: rgba(0, 0, 0, .3); font-size: 16px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draw-go { margin-top: 18px; }
+.draw-result.pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+.say { position: relative; margin: 20px auto 0; max-width: 340px; background: #fff; color: #1B1440; border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 16px; line-height: 1.6; text-align: left; }
+.say::before { content: ""; position: absolute; left: 50%; top: -10px; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom-color: #fff; }
+.say small { display: block; margin-top: 4px; color: #5B6B9B; font-size: 13px; text-align: right; }
+.luck { margin: 12px 0 0; color: #C9D2F0; font-size: 14px; }
+.luck b { color: var(--accent); letter-spacing: .1em; font-size: 16px; }
+.draw-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.draw-actions .btn { padding: 9px 16px; font-size: 14px; }
+.draw-note { margin: 12px 0 0; color: #A9B4E0; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } .face.back .big, .face.back::after, .flip.shake .flip-inner, .draw-result.pop { animation: none; } }
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <header class="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
   <img class="banner" src="assets/banner.jpg" alt="軟Q的阿光 頻道橫幅" width="1672" height="371">
   <div class="wrap">
     <div class="brand">
@@ -223,7 +294,61 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     <button class="btn ghost" id="lb-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>複製分享連結</button>
   </div>
 </div>
-<button class="wish-fab" id="wish-open" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池</button>
+<button class="tube" id="draw-open" aria-haspopup="dialog" aria-label="每日一抽">
+  <svg id="tube-svg" viewBox="0 0 80 130" aria-hidden="true">
+    <defs>
+      <linearGradient id="tube-red" x1="0" x2="1"><stop offset="0" stop-color="#A51D2A"/><stop offset=".45" stop-color="#E0414B"/><stop offset="1" stop-color="#8E1622"/></linearGradient>
+      <linearGradient id="tube-gold" x1="0" x2="1"><stop offset="0" stop-color="#C98A12"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#B97A0C"/></linearGradient>
+      <g id="tube-stick"><rect width="5" height="62" rx="2.5" fill="#EBCB8B" stroke="#8A5A2B" stroke-width="1"/><rect width="5" height="11" rx="2.5" fill="#D9343F"/></g>
+    </defs>
+    <ellipse cx="40" cy="48" rx="28" ry="7" fill="#4A0C14" stroke="url(#tube-gold)" stroke-width="2.5"/>
+    <use class="pop" href="#tube-stick" x="37.5" y="6"/>
+    <g class="sticks">
+      <use href="#tube-stick" x="21" y="16" transform="rotate(-15 40 70)"/>
+      <use href="#tube-stick" x="29" y="8" transform="rotate(-6 40 70)"/>
+      <use href="#tube-stick" x="45" y="10" transform="rotate(7 40 70)"/>
+      <use href="#tube-stick" x="54" y="18" transform="rotate(15 40 70)"/>
+    </g>
+    <rect x="12" y="48" width="56" height="74" rx="4" fill="url(#tube-red)"/>
+    <ellipse cx="40" cy="122" rx="28" ry="6" fill="#7E1420"/>
+    <rect x="12" y="57" width="56" height="5" fill="url(#tube-gold)"/>
+    <rect x="12" y="110" width="56" height="5" fill="url(#tube-gold)"/>
+    <path d="M12 48 A28 7 0 0 0 68 48" fill="none" stroke="url(#tube-gold)" stroke-width="3"/>
+    <rect x="17" y="66" width="4" height="40" rx="2" fill="#fff" opacity=".25"/>
+    <circle cx="40" cy="86" r="14" fill="#FFF3D1" stroke="url(#tube-gold)" stroke-width="2.5"/>
+    <text x="40" y="92" text-anchor="middle" font-size="17" font-weight="900" fill="#B3202C" font-family="Zen Maru Gothic, PingFang TC, Microsoft JhengHei, sans-serif">籤</text>
+  </svg>
+  <span class="label">每日一抽</span>
+  <span class="dot" id="draw-dot" hidden></span>
+</button>
+
+<div class="fabs">
+  <button class="wish-fab" id="wish-open" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池</button>
+</div>
+
+<div class="draw" id="draw" role="dialog" aria-modal="true" aria-labelledby="draw-title" hidden>
+  <div class="draw-card">
+    <button class="icon-btn" id="draw-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="draw-title">🎋 每日<span>一抽</span></h2>
+    <p class="draw-hint" id="draw-hint">今天是哪隻精靈來幫你加油呢？</p>
+    <button class="flip" id="flip" aria-label="翻開籤">
+      <span class="flip-inner">
+        <span class="face back"><span class="big" aria-hidden="true">✦</span><b>今日守護精靈</b><small>籤筒搖好了，點我翻開</small></span>
+        <span class="face front"><img id="draw-img" alt=""><b id="draw-name"></b></span>
+      </span>
+    </button>
+    <div class="draw-result" id="draw-result" hidden>
+      <div class="say"><span id="draw-quote"></span><small id="draw-who"></small></div>
+      <p class="luck">今日幸運度 <b id="draw-luck"></b></p>
+      <div class="draw-actions">
+        <button class="btn primary" id="draw-view">看大圖</button>
+        <a class="btn ghost" id="draw-dl" download>下載</a>
+        <button class="btn ghost" id="draw-share">複製分享</button>
+      </div>
+      <p class="draw-note">每天（台灣時間 0 點後）可以再抽一次喔！</p>
+    </div>
+  </div>
+</div>
 <div class="wish" id="wish" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
   <div class="wish-card">
     <div class="wish-head">
@@ -241,6 +366,7 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   const $ = (id) => document.getElementById(id);
   const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   const NEW_MS = 1 * 24 * 3600 * 1000; // NEW 標籤顯示 1 天
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, ''); // 台灣日期 YYYYMMDD
   let all = [], shown = [], cat = '全部', current = -1;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -270,7 +396,20 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     $('stat-cats').textContent = cats.length - 1;
   }
 
-  function render() {
+  // 圖卡像流星一樣從右上方落下：捲到畫面裡才開始落
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let batch = 0, batchT = 0;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    const now = performance.now();
+    if (now - batchT > 400) batch = 0;
+    entries.filter((e) => e.isIntersecting).forEach((e) => {
+      const c = e.target; io.unobserve(c);
+      c.style.animationDelay = Math.min(batch++, 10) * 90 + 'ms'; batchT = now;
+      c.classList.remove('pending'); c.classList.add('land');
+    });
+  }, { rootMargin: '0px 0px -40px 0px' }) : null;
+
+  function render(animate) {
     const q = $('q').value.trim().toLowerCase();
     shown = all.filter((p) => (cat === '全部' || p.category === cat) && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
     const now = Date.now();
@@ -285,6 +424,8 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
           <a class="dl" href="${esc(vurl(p))}" download="${esc(fileName(p.src))}" aria-label="下載 ${esc(p.title)}" title="下載">${DL_ICON}</a>
         </figcaption>
       </figure>`).join('');
+    if (io) io.disconnect();
+    if (animate === true && io && !reduce) document.querySelectorAll('#grid .card').forEach((c) => { c.classList.add('pending'); io.observe(c); });
     $('empty').hidden = shown.length > 0;
     $('empty-title').textContent = all.length ? '找不到圖片' : '新圖準備中';
     $('empty-text').textContent = all.length ? '換個關鍵字或分類試試看。' : '阿光正在畫Q版小圖，過幾天再來看看吧！';
@@ -313,9 +454,9 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
 
   $('chips').addEventListener('click', (e) => {
     const b = e.target.closest('.chip'); if (!b) return;
-    cat = b.dataset.cat; renderChips(); render();
+    cat = b.dataset.cat; renderChips(); render(true);
   });
-  $('q').addEventListener('input', render);
+  $('q').addEventListener('input', () => render());
   $('grid').addEventListener('click', (e) => { const b = e.target.closest('.open'); if (b) open(+b.dataset.i); });
   $('lb-close').onclick = close;
   $('lb-prev').onclick = () => open(current - 1);
@@ -348,12 +489,11 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   fetch('images.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => [])
-    .then((list) => { all = list; renderChips(); render(); openFromHash(); });
+    .then((list) => { all = list; renderChips(); render(true); openFromHash(); updateDot(); if (location.hash === '#draw') openDraw(); });
 
   // 瀏覽次數（免費計數服務；兩個都失敗就不顯示）
   const NS = 'ericson1617-seer-q-gallery', KEY = 'visits';
   // 每日計數（台灣時間），給阿光查「某天有幾次瀏覽」
-  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '');
   fetch(`https://abacus.jasoncameron.dev/hit/${NS}/day-${day}`).catch(() => {});
   const counters = [
     () => fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`).then((r) => r.json()).then((d) => d.value),
@@ -385,25 +525,157 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('wish').hidden) closeWish(); });
   if (location.hash === '#wish') openWish();
 
-  // 頁首的小星星
-  const cv = $('stars'), ctx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let stars = [];
-  function size_() {
-    const r = devicePixelRatio || 1; cv.width = cv.offsetWidth * r; cv.height = cv.offsetHeight * r;
-    stars = Array.from({ length: Math.round(cv.width * cv.height / 9000) }, () => ({
-      x: Math.random() * cv.width, y: Math.random() * cv.height, s: (Math.random() * 1.6 + .4) * r, p: Math.random() * 6.28 }));
+  // ===== 每日一抽（籤筒） =====
+  const QUOTES = [
+    '今天也辛苦了！你的努力，我都有看見喔。', '慢慢來也沒關係，每一步都算數。', '別怕失敗，每一次挑戰都在幫你升級！',
+    '把今天的煩惱交給我，你只要負責開心就好。', '你比自己想像中還要厲害很多。', '累了就休息一下，能量補滿再出發！',
+    '今天的你，閃閃發光。', '記得喝水、記得吃飯、記得對自己好一點。', '再難的關卡，也一定有破關的方法。',
+    '你的笑容，是今天最強的技能。', '不用跟別人比，跟昨天的自己比就好。', '小小的進步，也值得大大的掌聲！',
+    '今天的好運已經幫你充好電了，衝吧！', '就算是最強的精靈，也是從一級開始練的。', '遇到困難的時候，深呼吸，再試一次。',
+    '你不是一個人在戰鬥，我們都在。', '今天也要勇敢做自己喔！', '還沒做到不代表做不到，未來的你一定可以。',
+    '好好睡一覺，明天又是滿血的你。', '世界很大，你的可能性更大。', '謝謝你今天來看我，我好開心！',
+    '有夢想的人，眼睛裡都有星星。', '先完成，再完美。你已經在路上了！', '跌倒了就當作在蓄力，下一招會更強。',
+    '今天適合做一件讓自己開心的小事。', '你的堅持，總有一天會發光。', '不管今天怎麼樣，你都值得被溫柔對待。',
+    '準備好了嗎？今天的冒險要開始囉！', '再撐一下下，好事正在路上。', '你認真的樣子，超級閃亮！',
+    '每一顆星星都有自己的光，你也是。', '今天的目標：比昨天多愛自己一點。', '別忘了，你也是別人心中的英雄。',
+    '只要不放棄，奇蹟就會站在你這邊。', '遇到瓶頸不要急，我們一起想辦法！', '今天的你，已經比昨天更強了一點點。',
+  ];
+  const SAVE = 'seer-daily-draw';
+  const load = () => { try { const d = JSON.parse(localStorage.getItem(SAVE)); return d && d.day === day ? d : null; } catch (e) { return null; } };
+  const store = (d) => { try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) { /* 沒有儲存空間也能抽 */ } };
+  let pick = null, drawing = false;
+  function updateDot() { $('draw-dot').hidden = !all.length || !!load(); }
+
+  function fill(d) {
+    const p = all.find((x) => x.src === d.src); if (!p) return false;
+    pick = { d, p };
+    $('draw-img').src = small(p); $('draw-img').alt = p.title;
+    $('draw-name').textContent = p.title;
+    $('draw-quote').textContent = '「' + d.quote + '」';
+    $('draw-who').textContent = '—— ' + p.title;
+    $('draw-luck').textContent = '★'.repeat(d.luck) + '☆'.repeat(5 - d.luck);
+    $('draw-dl').href = vurl(p); $('draw-dl').setAttribute('download', fileName(p.src));
+    return true;
   }
-  function draw(t) {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (const s of stars) {
-      ctx.globalAlpha = reduce ? .7 : .35 + .35 * Math.sin(t / 900 + s.p);
-      ctx.fillStyle = s.s > 1.6 ? '#F6BE3A' : '#F2F7FA';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.28); ctx.fill();
+  function showResult(instant) {
+    const f = $('flip');
+    f.classList.toggle('instant', !!instant); f.classList.add('on'); f.disabled = true;
+    f.setAttribute('aria-label', '今天抽到：' + pick.p.title);
+    $('draw-hint').textContent = '今天幫你加油的是……';
+    const r = $('draw-result');
+    setTimeout(() => { r.hidden = false; r.classList.toggle('pop', !instant); }, instant || reduce ? 0 : 750);
+    updateDot();
+  }
+  function flipNow() {
+    if (drawing || $('flip').classList.contains('on') || !all.length) return;
+    drawing = true;
+    const p = all[Math.floor(Math.random() * all.length)];
+    const d = { day, src: p.src, quote: QUOTES[Math.floor(Math.random() * QUOTES.length)], luck: 3 + Math.floor(Math.random() * 3) };
+    store(d); fill(d);
+    const go = () => { drawing = false; showResult(false); };
+    const img = $('draw-img');
+    if (img.complete && img.naturalWidth) go(); else { const t = setTimeout(go, 1200); img.onload = () => { clearTimeout(t); go(); }; }
+  }
+  function openDraw() {
+    if (!$('draw').hidden) return;
+    const f = $('flip'); f.classList.remove('on', 'instant'); f.disabled = false; f.setAttribute('aria-label', '翻開籤');
+    $('draw-result').hidden = true; $('draw-hint').textContent = '今天是哪隻精靈來幫你加油呢？';
+    if (!all.length) $('draw-hint').textContent = '新圖準備中，過幾天再來抽吧！';
+    $('draw').hidden = false; document.body.style.overflow = 'hidden';
+    const saved = load();
+    if (saved && fill(saved)) showResult(true);
+    else if (all.length) setTimeout(flipNow, reduce ? 0 : 450);
+    $('draw-close').focus({ preventScroll: true });
+  }
+  function closeDraw() {
+    $('draw').hidden = true; if ($('lb').hidden && $('wish').hidden) document.body.style.overflow = '';
+    if (location.hash === '#draw') history.replaceState(null, '', location.pathname + location.search);
+  }
+  $('draw-open').onclick = () => {
+    const t = $('draw-open');
+    if (load() || reduce) return openDraw();
+    if (t.classList.contains('shaking')) return;
+    t.classList.add('shaking');
+    setTimeout(() => { t.classList.remove('shaking'); openDraw(); }, 950);
+  };
+  $('flip').onclick = flipNow;
+  $('draw-close').onclick = closeDraw;
+  $('draw').addEventListener('click', (e) => { if (e.target.id === 'draw') closeDraw(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('draw').hidden) closeDraw(); });
+  $('draw-view').onclick = () => {
+    if (!pick) return; closeDraw();
+    cat = '全部'; $('q').value = ''; renderChips(); render();
+    const i = shown.findIndex((x) => x.src === pick.p.src); if (i >= 0) open(i);
+  };
+  $('draw-share').onclick = () => {
+    if (!pick) return;
+    const text = `我今天在「賽爾號Q版圖庫」抽到了「${pick.p.title}」，它對我說：「${pick.d.quote}」 ${location.origin + location.pathname}#draw`;
+    try { navigator.clipboard.writeText(text).then(() => toast('已複製，快分享給朋友吧！'), () => toast(text)); } catch (e) { toast(text); }
+  };
+
+  // 籤筒跟著捲動晃一晃
+  let lastY = scrollY, tilt = 0, vel = 0, swaying = false;
+  const tubeSvg = $('tube-svg'), sticks = tubeSvg.querySelector('.sticks');
+  function sway() {
+    vel += -tilt * 0.12; vel *= 0.82; tilt += vel;
+    if (Math.abs(tilt) < 0.05 && Math.abs(vel) < 0.05) { tilt = 0; swaying = false; }
+    if (!$('draw-open').classList.contains('shaking')) {
+      tubeSvg.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
+      sticks.style.transform = `rotate(${(tilt * 0.6).toFixed(2)}deg) translateY(${(-Math.abs(tilt) * 0.25).toFixed(2)}px)`;
     }
-    if (!reduce) requestAnimationFrame(draw);
+    if (swaying) requestAnimationFrame(sway);
   }
-  size_(); addEventListener('resize', size_); requestAnimationFrame(draw);
+  if (!reduce) addEventListener('scroll', () => {
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += Math.max(-4, Math.min(4, dy * 0.08));
+    if (!swaying) { swaying = true; requestAnimationFrame(sway); }
+  }, { passive: true });
+
+  // ===== 整片星空背景：閃爍的星星＋偶爾劃過的流星 =====
+  const cv = $('sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, stars = [], meteors = [], nextMeteor = 0, sky = null;
+  function resize() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#141B5D'); sky.addColorStop(.55, '#0E1250'); sky.addColorStop(1, '#090A2C');
+    stars = Array.from({ length: Math.round(W * H / 4200) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.3 + .3, p: Math.random() * 6.28, k: Math.random() * .8 + .4,
+      c: Math.random() < .12 ? '#F6BE3A' : Math.random() < .2 ? '#A9C4FF' : '#FFFFFF' }));
+    if (reduce) paint(0);
+  }
+  function nebula(x, y, rad, col) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function paint(t) {
+    ctx.globalAlpha = 1; ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    nebula(W * .15, H * .25, Math.max(W, H) * .45, 'rgba(90,70,200,.18)');
+    nebula(W * .85, H * .75, Math.max(W, H) * .5, 'rgba(40,120,220,.14)');
+    for (const s of stars) {
+      ctx.globalAlpha = reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * s.k + s.p));
+      ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.283); ctx.fill();
+    }
+    if (reduce) return;
+    if (t > nextMeteor) {
+      const len = 140 + Math.random() * 160, ang = Math.PI * (0.72 + Math.random() * 0.08);
+      meteors.push({ x: W * (.35 + Math.random() * .75), y: -20 + Math.random() * H * .35, vx: Math.cos(ang) * 11, vy: Math.sin(ang) * 11, len, life: 1 });
+      nextMeteor = t + 1800 + Math.random() * 4200;
+    }
+    meteors = meteors.filter((m) => m.life > 0 && m.y < H + 200);
+    for (const m of meteors) {
+      m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+      const n = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / n * m.len, ty = m.y - m.vy / n * m.len;
+      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, 'rgba(255,245,210,1)'); g.addColorStop(.25, 'rgba(246,190,58,.55)'); g.addColorStop(1, 'rgba(120,150,255,0)');
+      ctx.globalAlpha = Math.min(1, m.life * 1.5); ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = '#FFF6DC'; ctx.beginPath(); ctx.arc(m.x, m.y, 2, 0, 6.283); ctx.fill();
+    }
+  }
+  function loop(t) { paint(t); requestAnimationFrame(loop); }
+  resize(); addEventListener('resize', resize);
+  if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
 </body>
