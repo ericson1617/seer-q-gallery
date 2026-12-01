@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/辛.png",
+  "title": "辛",
+  "category": "角色",
+  "bytes": 1951423,
+  "v": "6789cbfa",
+  "added": 1796088855878
+ },
+ {
   "src": "images/角色/弒序神羅（皮膚1）.png",
   "title": "弒序神羅（皮膚1）",
   "category": "角色",
   "bytes": 2295280,
   "v": "1f53e80f",
-  "added": 1796088466519
+  "added": 1796088480000
  },
  {
   "src": "images/角色/蒂朵（皮膚1）.png",
