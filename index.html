@@ -216,96 +216,8 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 .wish-body iframe { display: block; width: 100%; height: 560px; border: 0; }
 @media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } .seer.hop .seer-body img, .seer-bubble { animation: none; } }
 
-/* 每日一抽 */
-.draw { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.draw-card { position: relative; width: min(420px, 100%); max-height: 100%; overflow: auto; text-align: center; color: var(--band-ink);
-  background: radial-gradient(circle at 50% 0, #2C379A, #121860 72%); border: 3px solid var(--accent); border-radius: 22px; padding: 20px 18px 22px; }
-.draw-card > .icon-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; }
-.draw-card h2 { margin: 0; font-size: 22px; font-weight: 900; }
-.draw-card h2 span { color: var(--accent); }
-.draw-hint { margin: 2px 0 16px; color: #C9D2F0; font-size: 14px; }
-.flip { display: block; width: min(240px, 62vw); aspect-ratio: 3 / 4; margin: 0 auto; padding: 0; border: 0; background: none; perspective: 1000px; cursor: pointer; font: inherit; color: inherit; }
-.flip:disabled { cursor: default; }
-.flip-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3, 1.25, .5, 1); }
-.flip.on .flip-inner { transform: rotateY(180deg); }
-.flip.instant .flip-inner { transition: none; }
-/* iPhone Safari 有時不理 backface-visibility（卡背裡有動畫/定位元素時），所以翻到一半時直接把卡背藏起來、卡面顯示出來 */
-.flip-inner { -webkit-transform-style: preserve-3d; }
-.face.back { visibility: visible; transition: visibility 0s linear .22s; }
-.face.front { visibility: hidden; transition: visibility 0s linear .22s; }
-.flip.on .face.back { visibility: hidden; }
-.flip.on .face.front { visibility: visible; }
-.flip.instant .face, .flip:not(.on) .face { transition: none; }
-.flip.on:not(.instant) .face { transition: visibility 0s linear .22s; }
-.face { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; border: 3px solid var(--accent); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.face.back { display: grid; place-content: center; gap: 6px; color: var(--accent);
-  background: radial-gradient(circle at 50% 45%, rgba(246, 190, 58, .25), rgba(246, 190, 58, 0) 55%),
-    radial-gradient(circle at 20% 20%, #fff 0 1px, transparent 2px) 0 0 / 46px 46px,
-    radial-gradient(circle at 70% 60%, #C9D2F0 0 1px, transparent 2px) 0 0 / 34px 34px, var(--band); }
-.face.back .big { font-size: 64px; line-height: 1; animation: twinkle 2.4s ease-in-out infinite; }
-.face.back b { font-size: 18px; font-weight: 900; }
-.face.back small { color: #C9D2F0; font-size: 13px; }
-.face.back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%); background-size: 250% 100%; animation: shine 2.8s ease-in-out infinite; }
-@keyframes shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
-.flip.shake .flip-inner { animation: shake .5s ease-in-out; }
-@keyframes shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-4deg) scale(1.03); } 40% { transform: rotate(4deg) scale(1.05); } 60% { transform: rotate(-3deg) scale(1.05); } 80% { transform: rotate(2deg) scale(1.03); } }
-.face.front { transform: rotateY(180deg); display: grid; grid-template-rows: minmax(0, 1fr) auto; background: radial-gradient(circle at 50% 42%, #4352C8, #151B66 75%); }
-.face.front img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-.face.front b { display: block; padding: 7px 8px; background: rgba(0, 0, 0, .3); font-size: 16px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.draw-go { margin-top: 18px; }
-.draw-result.pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
-@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
-.say { position: relative; margin: 20px auto 0; max-width: 340px; background: #fff; color: #1B1440; border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 16px; line-height: 1.6; text-align: left; }
-.say::before { content: ""; position: absolute; left: 50%; top: -10px; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom-color: #fff; }
-.say small { display: block; margin-top: 4px; color: #5B6B9B; font-size: 13px; text-align: right; }
-.luck { margin: 12px 0 0; color: #C9D2F0; font-size: 14px; }
-.luck b { color: var(--accent); letter-spacing: .1em; font-size: 16px; }
-.draw-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-.draw-actions .btn { padding: 9px 16px; font-size: 14px; }
-.draw-note { margin: 12px 0 0; color: #A9B4E0; font-size: 13px; }
-@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } .face.back .big, .face.back::after, .flip.shake .flip-inner, .draw-result.pop { animation: none; } }
-/* 每日一抽：由小賽爾親手送上今日夥伴 */
-.draw { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.draw-card { width: min(460px, 100%); padding: 28px 26px 22px; border: 1px solid rgba(246,190,58,.65); border-radius: 28px;
-  background: radial-gradient(ellipse at 50% 24%, #2E3685, #141947 62%, #101333); box-shadow: 0 24px 100px #0009, inset 0 1px 0 #fff2; }
-.draw-card > .icon-btn { top: 14px; right: 14px; z-index: 3; }
-.draw-kicker { padding-right: 28px; color: #E9C976; font: 700 11px/1.5 system-ui, sans-serif; letter-spacing: .16em; text-align: left; }
-.draw-kicker span { display: block; margin-top: 3px; color: #BFC8EB; font-size: 12px; letter-spacing: .06em; }
-.draw-card h2 { margin: 16px 0 8px; font-size: 34px; letter-spacing: .12em; }
-.draw-hint { min-height: 48px; max-width: 320px; margin: 0 auto 18px; font-size: 16px; line-height: 1.6; }
-.draw-card .flip { width: min(252px, 68vw); aspect-ratio: 4 / 5; }
-.draw-card .face { border-width: 1px; border-radius: 22px; }
-.draw-card .face.back { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; padding: 20px 10px 24px;
-  background: radial-gradient(ellipse at 50% 45%, #F6BE3A24, transparent 64%), linear-gradient(155deg, #333B78, #131B50); }
-.draw-card .face.back::after { pointer-events: none; }
-.draw-card .face.back b { z-index: 1; color: #FFE6A4; font-size: 16px; }
-.draw-card .face.back small { z-index: 1; font-size: 14px; }
-.draw-robot { position: relative; z-index: 1; width: 126px; height: 188px; object-fit: contain; margin-bottom: 8px; transform-origin: 50% 100%;
-  filter: drop-shadow(0 8px 12px #0005); animation: robot-breathe 3s ease-in-out infinite; }
-.draw-orbit { position: absolute; top: 42%; left: 50%; width: 180px; height: 180px; border: 1px solid #F6BE3A44; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 35px #F6BE3A0D; }
-.draw-orbit::before { content: ''; position: absolute; inset: 10px; border: 1px dashed #F6BE3A33; border-radius: 50%; }
-.flip:hover:not(:disabled) .draw-robot { animation: robot-ready .7s ease-in-out infinite alternate; }
-.draw-card.summoning .draw-robot { animation: robot-charge .22s ease-in-out infinite alternate; }
-.draw-card.summoning .draw-orbit { border-color: #FFE6A4; box-shadow: 0 0 50px #F6BE3A66; }
-.draw-host { display: flex; align-items: center; gap: 12px; margin: 14px auto 0; text-align: left; max-width: 340px; font-size: 14px; color: #F5DDA2; }
-.draw-host img { flex: none; width: 48px; height: 66px; object-fit: contain; }
-.draw-result.pop .draw-host img { animation: robot-celebrate .7s ease-out; }
-.draw-card .say { margin-top: 8px; background: #F9F7EE; color: #252A50; }
-.draw-card .say::before { display: none; }
-.draw-card .luck { margin-top: 14px; }
-.draw-card .draw-note { font-size: 13px; }
-.draw-card .draw-actions { gap: 10px; }
-.draw-card .draw-actions .btn { min-height: 44px; font-size: 14px; }
-.draw-card .face.front b { white-space: normal; text-wrap: balance; }
-.draw-host span { line-height: 1.6; }
-@keyframes robot-breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes robot-ready { to { transform: translateY(-9px) rotate(3deg); } }
-@keyframes robot-charge { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
-@keyframes robot-celebrate { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-16px) rotate(-6deg); } 70% { transform: translateY(-4px) rotate(4deg); } }
-@media (max-width: 560px) { .draw-card { padding: 24px 18px 20px; } .draw-card h2 { margin-top: 10px; font-size: 30px; } .draw-card .flip { width: min(230px, 66vw); } .draw-robot { height: 166px; width: 112px; } .draw-hint { font-size: 15px; margin-bottom: 12px; } }
-@media (prefers-reduced-motion: reduce) { .draw-robot, .flip:hover:not(:disabled) .draw-robot, .draw-card.summoning .draw-robot, .draw-result.pop .draw-host img { animation: none; } }
 </style>
+<link rel="stylesheet" href="daily-draw/draw.css">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -378,30 +290,6 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   <button class="wish-fab" id="wish-open" aria-haspopup="dialog"><span class="star" aria-hidden="true">🌟</span>許願池</button>
 </div>
 
-<div class="draw" id="draw" role="dialog" aria-modal="true" aria-labelledby="draw-title" hidden>
-  <div class="draw-card">
-    <button class="icon-btn" id="draw-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="draw-kicker"><span id="draw-date"></span></div>
-    <h2 id="draw-title">每日<span>一抽</span></h2>
-    <p class="draw-hint" id="draw-hint" role="status" aria-live="polite">準備好了嗎？我來幫你召喚今天的守護精靈！</p>
-    <button class="flip" id="flip" aria-label="翻開籤">
-      <span class="flip-inner">
-        <span class="face back"><span class="draw-orbit" aria-hidden="true"></span><img class="draw-robot" id="draw-robot" src="assets/seer/stand.webp" alt="黑金機器人小賽爾，等待為你抽籤" width="201" height="300"><b id="draw-cta">點我，召喚今日精靈</b><small id="draw-sub">把一點點幸運，交到你手上</small></span>
-        <span class="face front"><img id="draw-img" alt=""><b id="draw-name"></b></span>
-      </span>
-    </button>
-    <div class="draw-result" id="draw-result" hidden>
-      <div class="say"><span id="draw-quote"></span><small id="draw-who"></small></div>
-      <p class="luck">今日幸運度 <b id="draw-luck"></b></p>
-      <div class="draw-actions">
-        <button class="btn primary" id="draw-view">看大圖</button>
-        <a class="btn ghost" id="draw-dl" download>下載</a>
-        <button class="btn ghost" id="draw-share">複製分享</button>
-      </div>
-    </div>
-    <p class="draw-note" id="draw-note">每天一份小驚喜・台灣時間 00:00 更新</p>
-  </div>
-</div>
 <div class="wish" id="wish" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
   <div class="wish-card">
     <div class="wish-head">
@@ -414,6 +302,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="daily-draw/draw.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -601,7 +490,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   fetch('images.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => [])
-    .then((list) => { all = list; renderChips(); render(true); openFromHash(); updateDot(); if (location.hash === '#draw') openDraw(); refreshDrawAvailability(); });
+    .then((list) => { all = list; renderChips(); render(true); openFromHash(); });
 
   // 瀏覽次數（免費計數服務；兩個都失敗就不顯示）
   const NS = 'ericson1617-seer-q-gallery', KEY = 'visits';
@@ -637,125 +526,15 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('wish').hidden) closeWish(); });
   if (location.hash === '#wish') openWish();
 
-  // ===== 每日一抽（籤筒） =====
-  const QUOTES = [
-    '今天也辛苦了！你的努力，我都有看見喔。', '慢慢來也沒關係，每一步都算數。', '別怕失敗，每一次挑戰都在幫你升級！',
-    '把今天的煩惱交給我，你只要負責開心就好。', '你比自己想像中還要厲害很多。', '累了就休息一下，能量補滿再出發！',
-    '今天的你，閃閃發光。', '記得喝水、記得吃飯、記得對自己好一點。', '再難的關卡，也一定有破關的方法。',
-    '你的笑容，是今天最強的技能。', '不用跟別人比，跟昨天的自己比就好。', '小小的進步，也值得大大的掌聲！',
-    '今天的好運已經幫你充好電了，衝吧！', '就算是最強的精靈，也是從一級開始練的。', '遇到困難的時候，深呼吸，再試一次。',
-    '你不是一個人在戰鬥，我們都在。', '今天也要勇敢做自己喔！', '還沒做到不代表做不到，未來的你一定可以。',
-    '好好睡一覺，明天又是滿血的你。', '世界很大，你的可能性更大。', '謝謝你今天來看我，我好開心！',
-    '有夢想的人，眼睛裡都有星星。', '先完成，再完美。你已經在路上了！', '跌倒了就當作在蓄力，下一招會更強。',
-    '今天適合做一件讓自己開心的小事。', '你的堅持，總有一天會發光。', '不管今天怎麼樣，你都值得被溫柔對待。',
-    '準備好了嗎？今天的冒險要開始囉！', '再撐一下下，好事正在路上。', '你認真的樣子，超級閃亮！',
-    '每一顆星星都有自己的光，你也是。', '今天的目標：比昨天多愛自己一點。', '別忘了，你也是別人心中的英雄。',
-    '只要不放棄，奇蹟就會站在你這邊。', '遇到瓶頸不要急，我們一起想辦法！', '今天的你，已經比昨天更強了一點點。',
-  ];
-  const SAVE = 'seer-daily-draw';
-  const drawDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '');
-  let sessionDraw = null;
-  const load = () => { try { const d = sessionDraw && sessionDraw.day === drawDay() ? sessionDraw : JSON.parse(localStorage.getItem(SAVE)); return d && d.day === drawDay() && typeof d.src === 'string' && typeof d.quote === 'string' && Number.isInteger(d.luck) && d.luck >= 1 && d.luck <= 5 ? d : null; } catch (e) { return sessionDraw && sessionDraw.day === drawDay() ? sessionDraw : null; } };
-  const store = (d) => { try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) { /* 沒有儲存空間也能抽 */ } };
-  let pick = null, drawing = false, revealTimer = 0, summonTimer = 0, drawRun = 0;
-  function updateDot() { $('draw-dot').hidden = !all.length || !!load(); }
-
-  function fill(d) {
-    const p = all.find((x) => x.src === d.src); if (!p) return false;
-    pick = { d, p };
-    $('draw-img').src = small(p); $('draw-img').alt = p.title;
-    $('draw-name').textContent = p.title;
-    $('draw-quote').textContent = '「' + d.quote + '」';
-    $('draw-who').textContent = '—— ' + p.title;
-    $('draw-luck').textContent = '★'.repeat(d.luck) + '☆'.repeat(5 - d.luck);
-    $('draw-dl').href = vurl(p); $('draw-dl').setAttribute('download', fileName(p.src));
-    return true;
-  }
-  function showResult(instant) {
-    const f = $('flip');
-    f.classList.toggle('instant', !!instant); f.classList.add('on'); f.disabled = true;
-    f.setAttribute('aria-label', '今天抽到：' + pick.p.title);
-    $('draw').querySelector('.draw-card').classList.remove('summoning');
-    $('draw-hint').textContent = instant ? '今天的夥伴還在這裡，隨時都能回來看看。' : '召喚成功！今天幫你加油的是……';
-    $('draw-note').textContent = '今日已領取・台灣時間 00:00 更新';
-    const r = $('draw-result');
-    clearTimeout(revealTimer);
-    revealTimer = setTimeout(() => { if (!$('draw').hidden) { r.hidden = false; r.classList.toggle('pop', !instant); } }, instant || reduce ? 0 : 750);
-    updateDot();
-  }
-  function flipNow() {
-    if (drawing || $('flip').classList.contains('on') || !all.length) return;
-    const saved = load();
-    if (saved && fill(saved)) { showResult(true); return; }
-    drawing = true;
-    const run = ++drawRun;
-    $('flip').disabled = true;
-    $('flip').setAttribute('aria-label', '正在召喚今日守護精靈');
-    $('draw').querySelector('.draw-card').classList.add('summoning');
-    $('draw-hint').textContent = '收到！正在為你接收今天的幸運訊號……';
-    $('draw-cta').textContent = '幸運訊號接收中';
-    $('draw-sub').textContent = '你的今日夥伴，即將登場';
-    $('draw-robot').src = 'assets/seer/happy.webp';
-    const p = all[Math.floor(Math.random() * all.length)];
-    const d = { day: drawDay(), src: p.src, quote: QUOTES[Math.floor(Math.random() * QUOTES.length)], luck: 3 + Math.floor(Math.random() * 3) };
-    sessionDraw = d; store(d); fill(d);
-    clearTimeout(summonTimer);
-    summonTimer = setTimeout(() => { if (run !== drawRun || $('draw').hidden) return; drawing = false; showResult(false); }, reduce ? 0 : 1100);
-  }
-  function refreshDrawAvailability() {
-    if ($('draw').hidden || drawing || $('flip').classList.contains('on')) return;
-    $('flip').disabled = !all.length;
-    if (all.length) {
-      $('draw-hint').textContent = '準備好了嗎？我來幫你召喚今天的守護精靈！';
-      $('draw-cta').textContent = '點我，召喚今日精靈';
-    }
-  }
-  function openDraw() {
-    if (!$('draw').hidden) return;
-    const f = $('flip'); f.classList.remove('on', 'instant'); f.disabled = !all.length; f.setAttribute('aria-label', '點小賽爾，召喚今日守護精靈');
-    $('draw').querySelector('.draw-card').classList.remove('summoning');
-    $('draw-result').hidden = true; $('draw-hint').textContent = '準備好了嗎？我來幫你召喚今天的守護精靈！';
-    $('draw-robot').src = 'assets/seer/stand.webp';
-    $('draw-cta').textContent = '點我，召喚今日精靈';
-    $('draw-sub').textContent = '把一點點幸運，交到你手上';
-    $('draw-date').textContent = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date());
-    $('draw-note').textContent = '每天一份小驚喜・台灣時間 00:00 更新';
-    if (!all.length) { $('draw-hint').textContent = '新圖準備中，過幾天再來抽吧！'; $('draw-cta').textContent = '等待精靈抵達'; }
-    $('draw').hidden = false; document.body.style.overflow = 'hidden';
-    const saved = load();
-    if (saved && fill(saved)) showResult(true);
-    (saved ? $('draw-close') : f).focus({ preventScroll: true });
-  }
-  function closeDraw() {
-    clearTimeout(revealTimer); clearTimeout(summonTimer); ++drawRun; drawing = false;
-    $('draw').hidden = true; if ($('lb').hidden && $('wish').hidden) document.body.style.overflow = '';
-    release();
-    $('draw-open').focus({ preventScroll: true });
-    if (location.hash === '#draw') history.replaceState(null, '', location.pathname + location.search);
-  }
-  $('flip').onclick = flipNow;
-  $('draw-close').onclick = closeDraw;
-  $('draw').addEventListener('click', (e) => { if (e.target.id === 'draw') closeDraw(); });
-  document.addEventListener('keydown', (e) => {
-    if ($('draw').hidden) return;
-    if (e.key === 'Escape') { closeDraw(); return; }
-    if (e.key === 'Tab') {
-      const controls = [...$('draw').querySelectorAll('button:not(:disabled), a[href]')].filter((el) => el.getClientRects().length);
-      const first = controls[0], last = controls[controls.length - 1];
-      if (e.shiftKey && (document.activeElement === first || !$('draw').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && (document.activeElement === last || !$('draw').contains(document.activeElement))) { e.preventDefault(); first.focus(); }
-    }
+  // ===== 每日一抽：共用模組 daily-draw/draw.js（個人網站也用同一份，改那裡兩邊一起變）=====
+  DailyDraw.init({
+    toast,
+    keepScrollLocked: () => !$('lb').hidden || !$('wish').hidden,
+    onChange: ({ drawn, ready }) => { $('draw-dot').hidden = !ready || drawn; },
+    onClose: () => { release(); $('draw-open').focus({ preventScroll: true }); },
+    onView: (p) => { cat = '全部'; $('q').value = ''; renderChips(); render(); const i = shown.findIndex((x) => x.src === p.src); if (i >= 0) open(i); },
   });
-  $('draw-view').onclick = () => {
-    if (!pick) return; closeDraw();
-    cat = '全部'; $('q').value = ''; renderChips(); render();
-    const i = shown.findIndex((x) => x.src === pick.p.src); if (i >= 0) open(i);
-  };
-  $('draw-share').onclick = () => {
-    if (!pick) return;
-    const text = `我今天在「賽爾號Q版圖庫」抽到了「${pick.p.title}」，它對我說：「${pick.d.quote}」 ${location.origin + location.pathname}#draw`;
-    try { navigator.clipboard.writeText(text).then(() => toast('已複製，快分享給朋友吧！'), () => toast(text)); } catch (e) { toast(text); }
-  };
+  const openDraw = DailyDraw.open, load = DailyDraw.hasDrawn;
 
   // ===== 小賽爾：沿著畫面下緣走路，滑過或點它就停下來提醒每日一抽 =====
   const seer = $('draw-open'), seerBody = $('seer-body'), seerImg = $('seer-img'), bubble = $('seer-bubble');
