@@ -86,6 +86,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 600px) { .like { right: 6px; bottom: 6px; height: 28px; padding: 0 8px; font-size: 12px; } .grid { columns: 2; column-gap: 10px; } .card { margin-bottom: 10px; } .card .meta { padding: 8px 6px 8px 10px; } .card h3 { font-size: 14px; } .dl { width: 34px; height: 34px; } }
 
 /* 圖片牆 */
+main { overflow-x: hidden; overflow-x: clip; } /* 流星落下前在畫面外，不要讓手機頁面變寬 */
 main .wrap { padding-block: 24px 48px; }
 .grid { columns: 4 240px; column-gap: 18px; }
 /* 圖卡＝流星：右上角拖著一條金色尾巴，捲動到時從右上方落下 */
@@ -146,7 +147,7 @@ main .wrap { padding-block: 24px 48px; }
 .empty b { display: block; color: var(--ink); font-size: 18px; }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
 /* 預覽視窗 */
 .lb { position: fixed; inset: 0; z-index: 20; background: var(--shade); display: grid; grid-template-rows: auto 1fr auto; color: #F2F7FA;
@@ -180,22 +181,24 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   padding: 12px 20px 12px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
   box-shadow: 0 6px 20px rgba(20, 27, 93, .35), 0 0 0 3px var(--band); }
 .wish-fab:hover { filter: brightness(1.06); transform: translateY(-2px); }
-/* 籤筒（每日一抽）：固定在畫面右側中上方，捲動時會跟著晃 */
-.tube { position: fixed; z-index: 14; right: calc(10px + env(safe-area-inset-right, 0px)); top: 34vh; width: 78px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit;
-  display: grid; justify-items: center; gap: 2px; -webkit-tap-highlight-color: transparent; }
-.tube svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
-.tube .sticks { transform-origin: 40px 60px; transform-box: view-box; }
-.tube .pop { transform-box: view-box; opacity: 0; }
-.tube .label { background: var(--band); color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 13px; font-weight: 900; white-space: nowrap; }
-.tube .dot { position: absolute; top: 24px; right: 6px; width: 14px; height: 14px; border-radius: 50%; background: #FF4D5E; border: 2px solid var(--band); }
-.tube:hover svg { filter: drop-shadow(0 0 12px rgba(246, 190, 58, .6)) drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
-.tube.shaking svg { animation: rattle .9s ease-in-out; }
-.tube.shaking .sticks { animation: jump .15s ease-in-out 6 alternate; }
-.tube.shaking .pop { animation: popout .9s ease-out forwards; }
-@keyframes rattle { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-12deg); } 60% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
-@keyframes jump { to { transform: translateY(-4px); } }
-@keyframes popout { 0%, 55% { opacity: 0; transform: translateY(0); } 70% { opacity: 1; } 100% { opacity: 1; transform: translateY(-34px) rotate(8deg); } }
-@media (max-width: 600px) { .tube { width: 62px; right: calc(4px + env(safe-area-inset-right, 0px)); } .tube .label { font-size: 12px; padding: 0 7px; } .tube .dot { top: 18px; right: 4px; } }
+/* 小賽爾（每日一抽）：沿著畫面下緣走來走去，滑過或點它會停下來提醒 */
+.seer { position: fixed; z-index: 14; left: 0; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); width: 80px; padding: 0; border: 0; background: none;
+  cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.seer-body { position: relative; display: block; transform-origin: 50% 100%; }
+.seer-body img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .85)) drop-shadow(0 0 8px rgba(246, 190, 58, .35)); }
+.seer-body::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3px; height: 7px; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(2px); z-index: -1; }
+.seer:hover .seer-body img, .seer:focus-visible .seer-body img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px rgba(246, 190, 58, .8)); }
+.seer.hop .seer-body img { animation: hop .55s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
+.seer .dot { position: absolute; top: 2px; right: 4px; width: 13px; height: 13px; border-radius: 50%; background: #FF4D5E; border: 2px solid #fff; box-shadow: 0 0 8px rgba(255, 77, 94, .8); }
+.seer-bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(calc(-50% + var(--shift, 0px))); z-index: 1;
+  background: #fff; color: #1B1440; border: 2px solid var(--accent); border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 900; line-height: 1.4;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); pointer-events: none; animation: bubble .3s cubic-bezier(.3, 1.5, .5, 1); }
+.seer-bubble::after { content: ""; position: absolute; top: 100%; left: calc(50% - var(--shift, 0px)); margin-left: -7px; border: 7px solid transparent; border-top-color: var(--accent); }
+.seer-bubble b { color: #D4361F; }
+@keyframes bubble { from { opacity: 0; transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px) scale(.85); } }
+@media (max-width: 600px) { .seer { width: 52px; } .seer-bubble { font-size: 13px; padding: 5px 10px; } }
 .wish-fab .star { font-size: 20px; line-height: 1; animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(12deg); } }
 .wish { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
@@ -211,7 +214,7 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
 .wish-alt { margin: 0; padding: 8px 16px; font-size: 13px; color: #5B6B7B; background: #F4F7FB; border-bottom: 1px solid #E2E8F0; }
 .wish-alt a { color: #141B5D; font-weight: 700; }
 .wish-body iframe { display: block; width: 100%; height: 560px; border: 0; }
-@media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } .tube.shaking svg, .tube.shaking .sticks { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } .seer.hop .seer-body img, .seer-bubble { animation: none; } }
 
 /* 每日一抽 */
 .draw { position: fixed; inset: 0; z-index: 25; background: var(--shade); display: grid; place-items: center;
@@ -317,31 +320,9 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     <button class="btn ghost" id="lb-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>複製分享連結</button>
   </div>
 </div>
-<button class="tube" id="draw-open" aria-haspopup="dialog" aria-label="每日一抽">
-  <svg id="tube-svg" viewBox="0 0 80 130" aria-hidden="true">
-    <defs>
-      <linearGradient id="tube-red" x1="0" x2="1"><stop offset="0" stop-color="#A51D2A"/><stop offset=".45" stop-color="#E0414B"/><stop offset="1" stop-color="#8E1622"/></linearGradient>
-      <linearGradient id="tube-gold" x1="0" x2="1"><stop offset="0" stop-color="#C98A12"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#B97A0C"/></linearGradient>
-      <g id="tube-stick"><rect width="5" height="62" rx="2.5" fill="#EBCB8B" stroke="#8A5A2B" stroke-width="1"/><rect width="5" height="11" rx="2.5" fill="#D9343F"/></g>
-    </defs>
-    <ellipse cx="40" cy="48" rx="28" ry="7" fill="#4A0C14" stroke="url(#tube-gold)" stroke-width="2.5"/>
-    <use class="pop" href="#tube-stick" x="37.5" y="6"/>
-    <g class="sticks">
-      <use href="#tube-stick" x="21" y="16" transform="rotate(-15 40 70)"/>
-      <use href="#tube-stick" x="29" y="8" transform="rotate(-6 40 70)"/>
-      <use href="#tube-stick" x="45" y="10" transform="rotate(7 40 70)"/>
-      <use href="#tube-stick" x="54" y="18" transform="rotate(15 40 70)"/>
-    </g>
-    <rect x="12" y="48" width="56" height="74" rx="4" fill="url(#tube-red)"/>
-    <ellipse cx="40" cy="122" rx="28" ry="6" fill="#7E1420"/>
-    <rect x="12" y="57" width="56" height="5" fill="url(#tube-gold)"/>
-    <rect x="12" y="110" width="56" height="5" fill="url(#tube-gold)"/>
-    <path d="M12 48 A28 7 0 0 0 68 48" fill="none" stroke="url(#tube-gold)" stroke-width="3"/>
-    <rect x="17" y="66" width="4" height="40" rx="2" fill="#fff" opacity=".25"/>
-    <circle cx="40" cy="86" r="14" fill="#FFF3D1" stroke="url(#tube-gold)" stroke-width="2.5"/>
-    <text x="40" y="92" text-anchor="middle" font-size="17" font-weight="900" fill="#B3202C" font-family="Zen Maru Gothic, PingFang TC, Microsoft JhengHei, sans-serif">籤</text>
-  </svg>
-  <span class="label">每日一抽</span>
+<button class="seer" id="draw-open" aria-haspopup="dialog" aria-label="每日一抽：點小賽爾抽籤">
+  <span class="seer-bubble" id="seer-bubble" hidden></span>
+  <span class="seer-body" id="seer-body"><img id="seer-img" src="assets/seer/stand.webp" alt="" width="201" height="300"></span>
   <span class="dot" id="draw-dot" hidden></span>
 </button>
 
@@ -670,15 +651,9 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   }
   function closeDraw() {
     $('draw').hidden = true; if ($('lb').hidden && $('wish').hidden) document.body.style.overflow = '';
+    release();
     if (location.hash === '#draw') history.replaceState(null, '', location.pathname + location.search);
   }
-  $('draw-open').onclick = () => {
-    const t = $('draw-open');
-    if (load() || reduce) return openDraw();
-    if (t.classList.contains('shaking')) return;
-    t.classList.add('shaking');
-    setTimeout(() => { t.classList.remove('shaking'); openDraw(); }, 950);
-  };
   $('flip').onclick = flipNow;
   $('draw-close').onclick = closeDraw;
   $('draw').addEventListener('click', (e) => { if (e.target.id === 'draw') closeDraw(); });
@@ -694,23 +669,70 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     try { navigator.clipboard.writeText(text).then(() => toast('已複製，快分享給朋友吧！'), () => toast(text)); } catch (e) { toast(text); }
   };
 
-  // 籤筒跟著捲動晃一晃
-  let lastY = scrollY, tilt = 0, vel = 0, swaying = false;
-  const tubeSvg = $('tube-svg'), sticks = tubeSvg.querySelector('.sticks');
-  function sway() {
-    vel += -tilt * 0.12; vel *= 0.82; tilt += vel;
-    if (Math.abs(tilt) < 0.05 && Math.abs(vel) < 0.05) { tilt = 0; swaying = false; }
-    if (!$('draw-open').classList.contains('shaking')) {
-      tubeSvg.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
-      sticks.style.transform = `rotate(${(tilt * 0.6).toFixed(2)}deg) translateY(${(-Math.abs(tilt) * 0.25).toFixed(2)}px)`;
-    }
-    if (swaying) requestAnimationFrame(sway);
+  // ===== 小賽爾：沿著畫面下緣走路，滑過或點它就停下來提醒每日一抽 =====
+  const seer = $('draw-open'), seerBody = $('seer-body'), seerImg = $('seer-img'), bubble = $('seer-bubble');
+  const FR = { stand: 'assets/seer/stand.webp', walk1: 'assets/seer/walk1.webp', walk2: 'assets/seer/walk2.webp', happy: 'assets/seer/happy.webp' };
+  Object.values(FR).forEach((src) => { const i = new Image(); i.src = src; });
+  let wx = 12, dir = 1, curFr = 'stand', step = 0, stepT = 0, last = 0, pauseUntil = 0, hold = false, holdTimer = 0;
+  const SPEED = 42; // 每秒走幾像素
+  function setFrame(n) { if (curFr !== n) { curFr = n; seerImg.src = FR[n]; } }
+  function maxX() {
+    const fab = document.querySelector('.fabs').getBoundingClientRect();
+    return Math.max(24, Math.min(innerWidth, fab.left) - seer.offsetWidth - 14);
   }
-  if (!reduce) addEventListener('scroll', () => {
-    const dy = scrollY - lastY; lastY = scrollY;
-    vel += Math.max(-4, Math.min(4, dy * 0.08));
-    if (!swaying) { swaying = true; requestAnimationFrame(sway); }
-  }, { passive: true });
+  function place() {
+    seer.style.transform = `translateX(${wx.toFixed(1)}px)`;
+    seerBody.style.transform = dir < 0 ? 'scaleX(-1)' : '';
+  }
+  function placeBubble() {
+    bubble.style.setProperty('--shift', '0px');
+    const r = bubble.getBoundingClientRect(); let shift = 0;
+    if (r.left < 8) shift = 8 - r.left; else if (r.right > innerWidth - 8) shift = innerWidth - 8 - r.right;
+    bubble.style.setProperty('--shift', shift + 'px');
+  }
+  function say(html, ms) {
+    bubble.innerHTML = html; bubble.hidden = false; placeBubble();
+    clearTimeout(say.t); if (ms) say.t = setTimeout(() => { if (!hold) bubble.hidden = true; }, ms);
+  }
+  function greet(auto) {
+    hold = true; setFrame('happy');
+    seer.classList.remove('hop'); void seer.offsetWidth; seer.classList.add('hop');
+    say(load() ? '今天抽過囉！<b>點我</b>再看一次 ✨' : '今天抽了嗎？<b>點我抽籤</b>！');
+    clearTimeout(holdTimer); if (auto) holdTimer = setTimeout(release, 6000);
+  }
+  function release() {
+    if (!hold) return;
+    hold = false; bubble.hidden = true; seer.classList.remove('hop'); clearTimeout(holdTimer);
+    setFrame('stand'); pauseUntil = performance.now() + 700;
+  }
+  function tick(t) {
+    const dt = Math.min(64, t - (last || t)); last = t;
+    if (!hold) {
+      if (t < pauseUntil) setFrame('stand');
+      else {
+        wx += dir * SPEED * dt / 1000;
+        const mx = maxX();
+        if (wx >= mx) { wx = mx; dir = -1; pauseUntil = t + 900 + Math.random() * 1500; }
+        else if (wx <= 8) { wx = 8; dir = 1; pauseUntil = t + 900 + Math.random() * 1500; }
+        else if (Math.random() < dt / 9000) pauseUntil = t + 1500 + Math.random() * 2500; // 偶爾停下來發呆
+        stepT += dt; if (stepT > 210) { stepT = 0; step ^= 1; }
+        setFrame(step ? 'walk2' : 'walk1');
+      }
+    }
+    place();
+    requestAnimationFrame(tick);
+  }
+  seer.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') greet(false); });
+  seer.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && $('draw').hidden) setTimeout(() => { if (!seer.matches(':hover')) release(); }, 500); });
+  seer.addEventListener('click', (e) => {
+    if (e.detail === 0 || hold) { clearTimeout(holdTimer); setFrame('happy'); openDraw(); return; } // 鍵盤或已停下 → 直接抽
+    greet(true); // 手機第一次點：先停下來提醒
+  });
+  addEventListener('resize', () => { wx = Math.min(wx, maxX()); place(); if (!bubble.hidden) placeBubble(); });
+  if (reduce) { wx = 8; place(); }
+  else requestAnimationFrame(tick);
+  // 今天還沒抽的話，開場打個招呼
+  setTimeout(() => { if (!hold && !load() && all.length && $('draw').hidden) say('嗨！記得<b>每日一抽</b>喔～', 3500); }, 2500);
 
   // ===== 整片星空背景：閃爍的星星＋偶爾劃過的流星 =====
   const cv = $('sky'), ctx = cv.getContext('2d');
