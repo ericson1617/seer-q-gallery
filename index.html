@@ -83,7 +83,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .search input:focus { outline: none; border-color: var(--accent); }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
 @media (max-width: 560px) { .search { flex: 1 1 100%; order: -1; } }
-@media (max-width: 600px) { .grid { columns: 2; column-gap: 10px; } .card { margin-bottom: 10px; } .card .meta { padding: 8px 6px 8px 10px; } .card h3 { font-size: 14px; } .dl { width: 34px; height: 34px; } }
+@media (max-width: 600px) { .like { right: 6px; bottom: 6px; height: 28px; padding: 0 8px; font-size: 12px; } .grid { columns: 2; column-gap: 10px; } .card { margin-bottom: 10px; } .card .meta { padding: 8px 6px 8px 10px; } .card h3 { font-size: 14px; } .dl { width: 34px; height: 34px; } }
 
 /* 圖片牆 */
 main .wrap { padding-block: 24px 48px; }
@@ -120,6 +120,28 @@ main .wrap { padding-block: 24px 48px; }
 .dl { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .08); color: var(--ink); text-decoration: none; border: 2px solid transparent; }
 .dl:hover { background: var(--accent); color: var(--accent-ink); }
 .dl svg { width: 18px; height: 18px; }
+/* 按讚：圖片右下角的半透明愛心膠囊 */
+.pic { position: relative; }
+.like { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(10, 14, 50, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: background .2s ease, transform .15s ease, color .2s ease; -webkit-tap-highlight-color: transparent; }
+.like svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; transition: fill .2s ease; }
+.like:hover { background: rgba(10, 14, 50, .78); transform: scale(1.06); }
+.like[aria-pressed="true"] { color: #FF7A98; border-color: rgba(255, 122, 152, .55); }
+.like[aria-pressed="true"] svg { fill: currentColor; }
+.like span:empty { display: none; }
+.like::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #FF7A98; opacity: 0; pointer-events: none; }
+.like.pop svg { animation: heartpop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.like.pop::after { animation: ring .6s ease-out; }
+.like.again svg { animation: nudge .35s ease-in-out; }
+@keyframes heartpop { 0% { transform: scale(1); } 30% { transform: scale(.65); } 70% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@keyframes ring { from { opacity: 1; transform: scale(.85); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes nudge { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 70% { transform: rotate(14deg); } }
+.lb-bottom .like { position: relative; right: auto; bottom: auto; height: auto; padding: 10px 20px; font-size: 15px; gap: 8px; background: rgba(255, 255, 255, .12); border: 0; }
+.lb-bottom .like svg { width: 18px; height: 18px; }
+.lb-bottom .like:hover { background: rgba(255, 255, 255, .2); transform: none; }
+@media (prefers-reduced-motion: reduce) { .like.pop svg, .like.pop::after, .like.again svg { animation: none; } }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; }
 .empty b { display: block; color: var(--ink); font-size: 18px; }
 
@@ -291,6 +313,7 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
   </div>
   <div class="lb-bottom">
     <a class="btn primary" id="lb-dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載原圖</a>
+    <button class="like" id="lb-like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>讚<span></span></button>
     <button class="btn ghost" id="lb-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>複製分享連結</button>
   </div>
 </div>
@@ -408,15 +431,72 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     });
   }, { rootMargin: '0px 0px -40px 0px' }) : null;
 
+  // ===== 按讚：讚數存在免費計數服務（大家共用），自己按過的記在這台裝置 =====
+  const LIKE_NS = 'ericson1617-seer-q-gallery';
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  const likeKey = (p) => 'like-' + idOf(p.src).slice(2);
+  const likes = {}; // key -> 讚數
+  let liked = new Set();
+  try { liked = new Set(JSON.parse(localStorage.getItem('seer-liked') || '[]')); } catch (e) { /* 沒有儲存空間也能按 */ }
+  const saveLiked = () => { try { localStorage.setItem('seer-liked', JSON.stringify([...liked])); } catch (e) { /* ignore */ } };
+  const fmt = (n) => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '萬' : String(n);
+  function likeBtn(p) {
+    const k = likeKey(p), on = liked.has(k), n = likes[k];
+    return `<button class="like" data-k="${k}" aria-pressed="${on}" aria-label="按讚 ${esc(p.title)}" title="按讚">${HEART}<span>${n ? fmt(n) : ''}</span></button>`;
+  }
+  function paintLike(b) {
+    const k = b.dataset.k, n = likes[k];
+    b.setAttribute('aria-pressed', liked.has(k));
+    b.querySelector('span').textContent = n ? fmt(n) : '';
+  }
+  const paintAll = (k) => document.querySelectorAll(`.like[data-k="${k}"]`).forEach(paintLike);
+  // 讀讚數：捲到畫面上才讀，一次最多 3 個，避免一次打太多請求
+  const queue = [], asked = new Set(); let running = 0;
+  function loadLike(k) {
+    if (asked.has(k)) return; asked.add(k); queue.push(k); pump();
+  }
+  function pump() {
+    while (running < 3 && queue.length) {
+      const k = queue.shift(); running++;
+      fetch(`https://abacus.jasoncameron.dev/get/${LIKE_NS}/${k}`)
+        .then((r) => (r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()))
+        .then((d) => { if (Number.isFinite(d.value)) { likes[k] = Math.max(d.value, likes[k] || 0); paintAll(k); } })
+        .catch(() => asked.delete(k))
+        .finally(() => { running--; pump(); });
+    }
+  }
+  const likeIO = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { likeIO.unobserve(e.target); loadLike(e.target.dataset.k); }
+  }), { rootMargin: '200px 0px' }) : null;
+  function watchLikes() {
+    if (likeIO) likeIO.disconnect();
+    document.querySelectorAll('#grid .like').forEach((b) => (likeIO ? likeIO.observe(b) : loadLike(b.dataset.k)));
+  }
+  function anim(b, cls) { b.classList.remove('pop', 'again'); void b.offsetWidth; b.classList.add(cls); setTimeout(() => b.classList.remove(cls), 650); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.like'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const k = b.dataset.k; if (!k) return;
+    if (liked.has(k)) { anim(b, 'again'); toast('你已經按過讚囉 ♥'); return; }
+    liked.add(k); saveLiked();
+    likes[k] = (likes[k] || 0) + 1; paintAll(k); anim(b, 'pop');
+    fetch(`https://abacus.jasoncameron.dev/hit/${LIKE_NS}/${k}`)
+      .then((r) => r.json()).then((d) => { if (Number.isFinite(d.value)) { likes[k] = d.value; paintAll(k); } })
+      .catch(() => {});
+  });
+
   function render(animate) {
     const q = $('q').value.trim().toLowerCase();
     shown = all.filter((p) => (cat === '全部' || p.category === cat) && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
     const now = Date.now();
     $('grid').innerHTML = shown.map((p, i) => `
       <figure class="card">
-        <button class="open" data-i="${i}" aria-label="放大查看 ${esc(p.title)}">
-          <img src="${esc(small(p))}" alt="${esc(p.title)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
-        </button>
+        <div class="pic">
+          <button class="open" data-i="${i}" aria-label="放大查看 ${esc(p.title)}">
+            <img src="${esc(small(p))}" alt="${esc(p.title)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
+          </button>
+          ${likeBtn(p)}
+        </div>
         ${now - p.added < NEW_MS ? '<span class="new">NEW</span>' : ''}
         <figcaption class="meta">
           <div><h3>${esc(p.title)}</h3><small>${esc(p.category)} · ${ext(p.src)} · ${size(p.bytes)}</small></div>
@@ -424,6 +504,7 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
         </figcaption>
       </figure>`).join('');
     if (io) io.disconnect();
+    watchLikes();
     if (animate === true && io && !reduce) document.querySelectorAll('#grid .card').forEach((c) => { c.classList.add('pending'); io.observe(c); });
     $('empty').hidden = shown.length > 0;
     $('empty-title').textContent = all.length ? '找不到圖片' : '新圖準備中';
@@ -442,6 +523,7 @@ footer .wrap { padding-block: 20px 96px; display: flex; flex-wrap: wrap; gap: 8p
     $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${size(p.bytes)}`;
     img.onload = () => { $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${p.w || img.naturalWidth} × ${p.h || img.naturalHeight} px · ${size(p.bytes)}`; };
     const dl = $('lb-dl'); dl.href = vurl(p); dl.setAttribute('download', fileName(p.src));
+    const lk = $('lb-like'); lk.dataset.k = likeKey(p); lk.setAttribute('aria-label', '按讚 ' + p.title); paintLike(lk); loadLike(likeKey(p));
     $('lb').hidden = false; document.body.style.overflow = 'hidden';
     history.replaceState(null, '', '#' + idOf(p.src));
     $('lb-close').focus({ preventScroll: true });
