@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/閃光皮神（皮膚1）.png",
+  "title": "閃光皮神（皮膚1）",
+  "category": "角色",
+  "bytes": 1970574,
+  "v": "829feb2c",
+  "added": 1796169605197
+ },
+ {
   "src": "images/角色/對神兵器肯扎特.png",
   "title": "對神兵器肯扎特",
   "category": "角色",
   "bytes": 2042048,
   "v": "25d9c61f",
-  "added": 1796134146267
+  "added": 1796134178000
  },
  {
   "src": "images/角色/極光仙子.png",
