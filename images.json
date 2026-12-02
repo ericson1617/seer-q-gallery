@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/涂蝶.png",
+  "title": "涂蝶",
+  "category": "角色",
+  "bytes": 2102336,
+  "v": "6a5a74be",
+  "added": 1796178471195
+ },
+ {
   "src": "images/角色/聖光天馬.png",
   "title": "聖光天馬",
   "category": "角色",
   "bytes": 1440941,
   "v": "653205eb",
-  "added": 1796178290805
+  "added": 1796178330000
  },
  {
   "src": "images/角色/上古魔尊·庫貝薩.png",
