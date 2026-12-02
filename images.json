@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/帝皇之戎（皮膚1）.png",
+  "title": "帝皇之戎（皮膚1）",
+  "category": "角色",
+  "bytes": 2663250,
+  "v": "849396ea",
+  "added": 1796179357556
+ },
+ {
   "src": "images/角色/帝皇之戎.png",
   "title": "帝皇之戎",
   "category": "角色",
   "bytes": 2391133,
   "v": "db29d8a3",
-  "added": 1796179072352
+  "added": 1796179117000
  },
  {
   "src": "images/角色/涂蝶（皮膚1）.png",
