@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/怒雷神裁·雷伊.png",
+  "title": "怒雷神裁·雷伊",
+  "category": "角色",
+  "bytes": 2020187,
+  "v": "64a25d66",
+  "added": 1796230279218
+ },
+ {
   "src": "images/角色/花寅.png",
   "title": "花寅",
   "category": "角色",
   "bytes": 1572215,
   "v": "1a0604f0",
-  "added": 1796181032869
+  "added": 1796181081000
  },
  {
   "src": "images/角色/米羅博士.png",
