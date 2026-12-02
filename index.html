@@ -373,7 +373,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 <div class="draw" id="draw" role="dialog" aria-modal="true" aria-labelledby="draw-title" hidden>
   <div class="draw-card">
     <button class="icon-btn" id="draw-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="draw-kicker">LUCKY ENCOUNTER <span id="draw-date"></span></div>
+    <div class="draw-kicker"><span id="draw-date"></span></div>
     <h2 id="draw-title">每日<span>一抽</span></h2>
     <p class="draw-hint" id="draw-hint" role="status" aria-live="polite">準備好了嗎？我來幫你召喚今天的守護精靈！</p>
     <button class="flip" id="flip" aria-label="翻開籤">
@@ -383,7 +383,6 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
       </span>
     </button>
     <div class="draw-result" id="draw-result" hidden>
-      <div class="draw-host"><img src="assets/seer/happy.webp" alt="小賽爾開心跳躍" width="60" height="80"><span id="draw-host-say">收到！今天就由這位夥伴陪你冒險。</span></div>
       <div class="say"><span id="draw-quote"></span><small id="draw-who"></small></div>
       <p class="luck">今日幸運度 <b id="draw-luck"></b></p>
       <div class="draw-actions">
@@ -670,8 +669,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
     f.setAttribute('aria-label', '今天抽到：' + pick.p.title);
     $('draw').querySelector('.draw-card').classList.remove('summoning');
     $('draw-hint').textContent = instant ? '今天的夥伴還在這裡，隨時都能回來看看。' : '召喚成功！今天幫你加油的是……';
-    $('draw-host-say').textContent = '收到！今天就由「' + pick.p.title + '」陪你冒險。';
-    $('draw-note').textContent = '今日已領取・同一瀏覽器保留結果・台灣時間 00:00 更新';
+    $('draw-note').textContent = '今日已領取・台灣時間 00:00 更新';
     const r = $('draw-result');
     clearTimeout(revealTimer);
     revealTimer = setTimeout(() => { if (!$('draw').hidden) { r.hidden = false; r.classList.toggle('pop', !instant); } }, instant || reduce ? 0 : 750);
