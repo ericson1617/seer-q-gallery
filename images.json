@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/聖光靈神（皮膚1）.png",
+  "title": "聖光靈神（皮膚1）",
+  "category": "角色",
+  "bytes": 2451752,
+  "v": "7467e1af",
+  "added": 1796176924863
+ },
+ {
   "src": "images/角色/聖光靈神SP.png",
   "title": "聖光靈神SP",
   "category": "角色",
   "bytes": 2431715,
   "v": "367dd574",
-  "added": 1796176433673
+  "added": 1796176470000
  },
  {
   "src": "images/角色/艾莉安娜（皮膚1）.png",
