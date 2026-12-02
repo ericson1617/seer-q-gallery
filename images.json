@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/上古魔尊·庫貝薩.png",
+  "title": "上古魔尊·庫貝薩",
+  "category": "角色",
+  "bytes": 1922057,
+  "v": "0c8f210a",
+  "added": 1796178049468
+ },
+ {
   "src": "images/角色/聖光靈神（皮膚1）.png",
   "title": "聖光靈神（皮膚1）",
   "category": "角色",
   "bytes": 2451752,
   "v": "7467e1af",
-  "added": 1796176924863
+  "added": 1796176965000
  },
  {
   "src": "images/角色/聖光靈神SP.png",
