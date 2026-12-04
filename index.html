@@ -272,7 +272,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 .wish-body { min-height: 0; overflow: auto; background: #fff; }
 .wish-alt { margin: 0; padding: 8px 16px; font-size: 13px; color: #5B6B7B; background: #F4F7FB; border-bottom: 1px solid #E2E8F0; }
 .wish-alt a { color: #141B5D; font-weight: 700; }
-.wish-body iframe { display: block; width: 100%; height: 560px; border: 0; }
+.wish-body iframe { display: block; width: 100%; height: 640px; max-height: calc(100dvh - 190px); min-height: 420px; border: 0; }
 @media (prefers-reduced-motion: reduce) { .wish-fab .star { animation: none; } .seer.hop .seer-body img, .seer-bubble { animation: none; } }
 
 </style>
@@ -356,7 +356,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
       <p>想看阿光畫哪隻精靈的Q版？寫下你的願望吧！</p>
       <button class="icon-btn" id="wish-close" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="wish-body"><p class="wish-alt">表單沒出現？<a href="https://form.jotform.com/263335084050046" target="_blank" rel="noopener">點這裡在新分頁許願</a></p><iframe id="wish-frame" title="許願池表單" data-src="https://form.jotform.com/263335084050046" loading="lazy"></iframe></div>
+    <div class="wish-body"><p class="wish-alt">表單沒出現？<a href="https://docs.google.com/forms/d/e/1FAIpQLScGDWNeEqb1oRNG0LZoxlezx02HNYlkeZeCr4b4ouhcsBNvQQ/viewform" target="_blank" rel="noopener">點這裡在新分頁許願</a></p><iframe id="wish-frame" title="許願池表單" data-src="https://docs.google.com/forms/d/e/1FAIpQLScGDWNeEqb1oRNG0LZoxlezx02HNYlkeZeCr4b4ouhcsBNvQQ/viewform?embedded=true" loading="lazy"></iframe></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
