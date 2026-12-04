@@ -45,3 +45,20 @@ const list = walk(IMG_DIR).map((file) => {
 
 fs.writeFileSync(path.join(ROOT, 'images.json'), JSON.stringify(list, null, 1) + '\n');
 console.log(`images.json：共 ${list.length} 張圖片`);
+
+// 順便產生 sitemap.xml（含每張圖片），讓 Google 搜尋和 Google 圖片找得到
+const SITE = 'https://ericson1617.github.io/seer-q-gallery/';
+const xml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const newest = list.reduce((m, p) => Math.max(m, p.added), 0) || Date.now();
+const lastmod = new Date(newest + 8 * 3600 * 1000).toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${SITE}</loc>
+    <lastmod>${lastmod}</lastmod>
+${list.map((p) => `    <image:image><image:loc>${xml(SITE + encodeURI(p.src))}</image:loc></image:image>`).join('\n')}
+  </url>
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+console.log(`sitemap.xml：${list.length} 張圖片`);
