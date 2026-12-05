@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/希瓦.png",
+  "title": "希瓦",
+  "category": "角色",
+  "bytes": 1955458,
+  "v": "f594bbdf",
+  "added": 1796454492438
+ },
+ {
   "src": "images/角色/星禮（皮膚1）.png",
   "title": "星禮（皮膚1）",
   "category": "角色",
   "bytes": 1821516,
   "v": "556351fa",
-  "added": 1796454201810
+  "added": 1796454281000
  },
  {
   "src": "images/角色/星禮.png",
