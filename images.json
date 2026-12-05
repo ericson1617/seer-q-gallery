@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/聖世之光·奧爾德.png",
+  "title": "聖世之光·奧爾德",
+  "category": "角色",
+  "bytes": 2117034,
+  "v": "de929f46",
+  "added": 1796453019756
+ },
+ {
   "src": "images/角色/龍尊.png",
   "title": "龍尊",
   "category": "角色",
   "bytes": 2028676,
   "v": "cc9fbf13",
-  "added": 1796452776767
+  "added": 1796452846000
  },
  {
   "src": "images/角色/斥星（皮膚1）.png",
