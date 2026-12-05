@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/斥星（皮膚1）.png",
+  "title": "斥星（皮膚1）",
+  "category": "角色",
+  "bytes": 2485889,
+  "v": "a4d483be",
+  "added": 1796452536324
+ },
+ {
   "src": "images/角色/斥星.png",
   "title": "斥星",
   "category": "角色",
   "bytes": 2318554,
   "v": "b6cb142a",
-  "added": 1796452297212
+  "added": 1796452363000
  },
  {
   "src": "images/角色/錮靈·舞.png",
