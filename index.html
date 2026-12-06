@@ -69,7 +69,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"></noscript>
 <style>
 /* Layout: 星空色帶的頁首 + 分類膠囊列 + 瀑布流圖片牆 + 全螢幕預覽 */
 /* 整站是一片星空：頁首的深藍延伸到整個背景，圖卡像一顆顆流星 */
@@ -163,9 +164,9 @@ main .wrap { padding-block: 24px 48px; }
 .card:hover::before { opacity: .9; transform: rotate(-40deg) scaleX(.75); }
 .card:hover::after { opacity: 1; }
 .card.pending { opacity: 0; transform: translate(90px, -90px) scale(.92); }
-.card.land { animation: fall .9s cubic-bezier(.2, .75, .25, 1) backwards; }
-.card.land::before { animation: tail .9s ease-out backwards; animation-delay: inherit; }
-.card.land::after { animation: head .9s ease-out backwards; animation-delay: inherit; }
+.card.land { animation: fall .55s cubic-bezier(.2, .75, .25, 1) backwards; }
+.card.land::before { animation: tail .55s ease-out backwards; animation-delay: inherit; }
+.card.land::after { animation: head .55s ease-out backwards; animation-delay: inherit; }
 @keyframes fall { from { opacity: 0; transform: translate(90px, -90px) scale(.92); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes tail { from { opacity: 1; transform: rotate(-40deg) scaleX(1); } 70% { opacity: .8; transform: rotate(-40deg) scaleX(.6); } to { opacity: 0; transform: rotate(-40deg) scaleX(0); } }
 @keyframes head { from { opacity: 1; } 75% { opacity: 1; } to { opacity: 0; } }
@@ -405,7 +406,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
     if (now - batchT > 400) batch = 0;
     entries.filter((e) => e.isIntersecting).forEach((e) => {
       const c = e.target; io.unobserve(c);
-      c.style.animationDelay = Math.min(batch++, 10) * 90 + 'ms'; batchT = now;
+      c.style.animationDelay = Math.min(batch++, 8) * 45 + 'ms'; batchT = now;
       c.classList.remove('pending'); c.classList.add('land');
     });
   }, { rootMargin: '0px 0px -40px 0px' }) : null;
@@ -472,7 +473,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
       <figure class="card">
         <div class="pic">
           <button class="open" data-i="${i}" aria-label="放大查看 ${esc(p.title)}">
-            <img src="${esc(small(p))}" alt="${esc(p.title)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${esc(small(p))}"${p.xs && p.s ? ` srcset="${esc(p.xs)} 360w, ${esc(p.s)} 600w" sizes="(max-width: 600px) 50vw, 300px"` : ''} alt="${esc(p.title)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="${i < 12 ? 'eager' : 'lazy'}"${i < 4 ? ' fetchpriority="high"' : ''} decoding="async">
           </button>
           ${likeBtn(p)}
         </div>

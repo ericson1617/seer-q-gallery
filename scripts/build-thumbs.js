@@ -7,7 +7,7 @@ const sharp = require('sharp');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'thumbs');
-const SIZES = { s: 600, m: 1400 }; // s = 圖片牆，m = 放大預覽
+const SIZES = { xs: 360, s: 600, m: 1400 }; // xs/s = 圖片牆（依螢幕挑），m = 放大預覽
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -22,7 +22,7 @@ const SIZES = { s: 600, m: 1400 }; // s = 圖片牆，m = 放大預覽
       const file = `${p.v}-${k}.webp`;
       const dest = path.join(OUT, file);
       if (!fs.existsSync(dest)) {
-        await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: k === 's' ? 80 : 86 }).toFile(dest);
+        await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: k === 'm' ? 86 : k === 's' ? 80 : 76 }).toFile(dest);
       }
       p[k] = `thumbs/${file}`;
     }
