@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/加爾魯特.png",
+  "title": "加爾魯特",
+  "category": "角色",
+  "bytes": 1878656,
+  "v": "a6a06bec",
+  "added": 1796660709493
+ },
+ {
   "src": "images/角色/斯克鲁恩.png",
   "title": "斯克鲁恩",
   "category": "角色",
   "bytes": 1797837,
   "v": "f398b509",
-  "added": 1796660609650
+  "added": 1796660672000
  },
  {
   "src": "images/角色/潘克多斯.png",
