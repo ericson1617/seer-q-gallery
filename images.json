@@ -1,11 +1,35 @@
 [
  {
+  "src": "images/角色/加爾魯特（皮膚1）.png",
+  "title": "加爾魯特（皮膚1）",
+  "category": "角色",
+  "bytes": 1912930,
+  "v": "f24fab6f",
+  "added": 1796662003900
+ },
+ {
+  "src": "images/角色/斯克鲁恩（皮膚1）.png",
+  "title": "斯克鲁恩（皮膚1）",
+  "category": "角色",
+  "bytes": 2007635,
+  "v": "c5fe7b1e",
+  "added": 1796662003899
+ },
+ {
+  "src": "images/角色/潘克多斯（皮膚1）.png",
+  "title": "潘克多斯（皮膚1）",
+  "category": "角色",
+  "bytes": 1841417,
+  "v": "b36333c4",
+  "added": 1796662003897
+ },
+ {
   "src": "images/角色/無限·歐根尼克.png",
   "title": "無限·歐根尼克",
   "category": "角色",
   "bytes": 2140249,
   "v": "592f75da",
-  "added": 1796660958462
+  "added": 1796661025000
  },
  {
   "src": "images/角色/加爾魯特.png",
