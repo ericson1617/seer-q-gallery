@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/無為覺者.png",
+  "title": "無為覺者",
+  "category": "角色",
+  "bytes": 2260644,
+  "v": "d752f269",
+  "added": 1796872590788
+ },
+ {
   "src": "images/角色/光之懲戒·英卡洛斯.png",
   "title": "光之懲戒·英卡洛斯",
   "category": "角色",
   "bytes": 1927132,
   "v": "b59afb66",
-  "added": 1796872459153
+  "added": 1796872569000
  },
  {
   "src": "images/角色/黃月英.png",
