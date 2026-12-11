@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/聖戰蓋亞.png",
+  "title": "聖戰蓋亞",
+  "category": "角色",
+  "bytes": 1965319,
+  "v": "a596069d",
+  "added": 1796954044023
+ },
+ {
   "src": "images/角色/聖霆雷伊.png",
   "title": "聖霆雷伊",
   "category": "角色",
   "bytes": 1837346,
   "v": "67119de1",
-  "added": 1796953801077
+  "added": 1796953922000
  },
  {
   "src": "images/角色/薩帕克希亞.png",
