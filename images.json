@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/伊芙.png",
+  "title": "伊芙",
+  "category": "角色",
+  "bytes": 2718121,
+  "v": "1616181a",
+  "added": 1796954870424
+ },
+ {
   "src": "images/角色/華光之翼·杰洛恩.png",
   "title": "華光之翼·杰洛恩",
   "category": "角色",
   "bytes": 2135468,
   "v": "b7985ffa",
-  "added": 1796954640555
+  "added": 1796954766000
  },
  {
   "src": "images/角色/混沌布萊克.png",
