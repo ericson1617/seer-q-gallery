@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/華光之翼·杰洛恩.png",
+  "title": "華光之翼·杰洛恩",
+  "category": "角色",
+  "bytes": 2135468,
+  "v": "b7985ffa",
+  "added": 1796954640555
+ },
+ {
   "src": "images/角色/混沌布萊克.png",
   "title": "混沌布萊克",
   "category": "角色",
   "bytes": 1971428,
   "v": "0768bd39",
-  "added": 1796954318456
+  "added": 1796954441000
  },
  {
   "src": "images/角色/聖地卡修斯.png",
