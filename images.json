@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/天蒼玄魂·青龍.png",
+  "title": "天蒼玄魂·青龍",
+  "category": "角色",
+  "bytes": 1993885,
+  "v": "eaae24cf",
+  "added": 1797566930479
+ },
+ {
   "src": "images/角色/鎮世神岳·玄武.png",
   "title": "鎮世神岳·玄武",
   "category": "角色",
   "bytes": 1964039,
   "v": "5e045b17",
-  "added": 1797566182875
+  "added": 1797566339000
  },
  {
   "src": "images/角色/圖特摩斯.png",
