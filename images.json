@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/圖特摩斯.png",
+  "title": "圖特摩斯",
+  "category": "角色",
+  "bytes": 1903150,
+  "v": "0feb7eec",
+  "added": 1797565896523
+ },
+ {
   "src": "images/角色/冥王·蒼月影（皮膚1）.png",
   "title": "冥王·蒼月影（皮膚1）",
   "category": "角色",
   "bytes": 2179861,
   "v": "1a41840c",
-  "added": 1797565479287
+  "added": 1797565624000
  },
  {
   "src": "images/角色/冥王·蒼月影.png",
