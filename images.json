@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/聖尊嘯天·白虎.png",
+  "title": "聖尊嘯天·白虎",
+  "category": "角色",
+  "bytes": 2079273,
+  "v": "1cdcff75",
+  "added": 1797569454674
+ },
+ {
   "src": "images/角色/熾羽炎凰·朱雀.png",
   "title": "熾羽炎凰·朱雀",
   "category": "角色",
   "bytes": 2086960,
   "v": "9f98eaa6",
-  "added": 1797569291062
+  "added": 1797569445000
  },
  {
   "src": "images/角色/天蒼玄魂·青龍.png",
