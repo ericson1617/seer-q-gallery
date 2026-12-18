@@ -1,11 +1,19 @@
 [
  {
+  "src": "images/角色/熾羽炎凰·朱雀.png",
+  "title": "熾羽炎凰·朱雀",
+  "category": "角色",
+  "bytes": 2086960,
+  "v": "9f98eaa6",
+  "added": 1797569291062
+ },
+ {
   "src": "images/角色/天蒼玄魂·青龍.png",
   "title": "天蒼玄魂·青龍",
   "category": "角色",
   "bytes": 1993885,
   "v": "eaae24cf",
-  "added": 1797566930479
+  "added": 1797567085000
  },
  {
   "src": "images/角色/鎮世神岳·玄武.png",
