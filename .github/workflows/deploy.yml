@@ -26,9 +26,21 @@ jobs:
           node-version: 22
       - name: 產生圖片清單
         run: node scripts/build-manifest.js
+      # 縮圖檔名＝圖片內容的雜湊碼，上次做好的可以直接沿用，只有新圖才需要重做（發布從約 4 分鐘縮短到 1 分鐘多）
+      - name: 取回上次做好的縮圖
+        uses: actions/cache@v4
+        with:
+          path: thumbs
+          key: thumbs-${{ github.run_id }}
+          restore-keys: thumbs-
+      - name: 取回 sharp 安裝快取
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-sharp-0.33.5
       - name: 產生縮圖（讓網站載入更快）
         run: |
-          npm install --no-save --no-audit --no-fund sharp@0.33.5
+          npm install --no-save --no-audit --no-fund --prefer-offline sharp@0.33.5
           node scripts/build-thumbs.js
           rm -rf node_modules
       - uses: actions/configure-pages@v5

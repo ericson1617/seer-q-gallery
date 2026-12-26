@@ -95,7 +95,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--sky-bottom); }
 body { margin: 0; background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; }
-#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -106,6 +106,7 @@ button, a { font-family: inherit; }
 .hero { position: relative; overflow: hidden; color: var(--band-ink);
   background: linear-gradient(180deg, var(--band) 0, var(--band) 62%, rgba(20, 27, 93, 0) 100%);
   margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.hero picture { display: block; }
 .banner { position: relative; display: block; width: 100%; height: auto; max-width: 1672px; margin: 0 auto; aspect-ratio: 1672 / 371; object-fit: cover; }
 .hero .wrap { position: relative; padding-block: clamp(14px, 2.5vw, 24px) 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 20px; }
 .brand { display: flex; align-items: center; gap: 18px; min-width: 0; }
@@ -184,7 +185,7 @@ main .wrap { padding-block: 24px 48px; }
 /* 按讚：圖片右下角的半透明愛心膠囊 */
 .pic { position: relative; }
 .like { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .22); background: rgba(10, 14, 50, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(10, 14, 50, .72);
   color: #fff; font: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; font-variant-numeric: tabular-nums;
   transition: background .2s ease, transform .15s ease, color .2s ease; -webkit-tap-highlight-color: transparent; }
 .like svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; transition: fill .2s ease; }
@@ -280,13 +281,14 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 <link rel="stylesheet" href="daily-draw/draw.css">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="sky-bg" class="sky" aria-hidden="true"></canvas>
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
 
 <header class="hero">
-  <img class="banner" src="assets/banner.jpg" alt="軟Q的阿光 賽爾號Q版圖庫 頻道橫幅" width="1672" height="371">
+  <picture><source type="image/webp" srcset="assets/banner-836.webp 836w, assets/banner.webp 1672w" sizes="100vw"><img class="banner" src="assets/banner.jpg" alt="軟Q的阿光 賽爾號Q版圖庫 頻道橫幅" width="1672" height="371" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="brand">
-      <img class="avatar" src="assets/avatar.jpg" alt="軟Q的阿光 的大頭貼" width="128" height="128">
+      <picture><source type="image/webp" srcset="assets/avatar.webp"><img class="avatar" src="assets/avatar.jpg" alt="軟Q的阿光 的大頭貼" width="128" height="128"></picture>
       <div>
         <h1>賽爾號<span>Q版</span>圖庫</h1>
         <p class="sub"><b>軟Q的阿光</b><a class="yt" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.3V8.7l5.7 3.3z"/></svg>YouTube 頻道</a></p>
@@ -369,7 +371,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   const NEW_MS = 1 * 24 * 3600 * 1000; // NEW 標籤顯示 1 天
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, ''); // 台灣日期 YYYYMMDD
-  let all = [], shown = [], cat = '全部', current = -1;
+  let all = [], shown = [], cat = '全部', current = -1, opener = null;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fileName = (src) => decodeURIComponent(src.split('/').pop());
@@ -493,12 +495,13 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 
   function open(i) {
     if (!shown.length) return;
+    if ($('lb').hidden) opener = document.activeElement; // 關掉後把焦點還給原本那張圖
     current = (i + shown.length) % shown.length;
     const p = shown[current];
     const img = $('lb-img');
     img.src = medium(p); img.alt = p.title;
     // 預先載入下一張的預覽圖
-    if (shown.length > 1) { const nx = new Image(); nx.src = medium(shown[(current + 1) % shown.length]); }
+    if (shown.length > 1) [1, -1].forEach((d) => { const nx = new Image(); nx.src = medium(shown[(current + d + shown.length) % shown.length]); });
     $('lb-name').textContent = p.title;
     $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${size(p.bytes)}`;
     img.onload = () => { $('lb-info').textContent = `${current + 1} / ${shown.length} · ${p.category} · ${p.w || img.naturalWidth} × ${p.h || img.naturalHeight} px · ${size(p.bytes)}`; };
@@ -511,20 +514,28 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   function close() {
     $('lb').hidden = true; document.body.style.overflow = ''; current = -1;
     history.replaceState(null, '', location.pathname + location.search);
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true }); opener = null;
   }
 
   $('chips').addEventListener('click', (e) => {
     const b = e.target.closest('.chip'); if (!b) return;
     cat = b.dataset.cat; renderChips(); render(true);
   });
-  $('q').addEventListener('input', () => render());
+  let qT = 0; // 打字時等停一下再重畫，不用每打一個字就重建整面圖片牆
+  $('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(render, 150); });
   $('grid').addEventListener('click', (e) => { const b = e.target.closest('.open'); if (b) open(+b.dataset.i); });
   $('lb-close').onclick = close;
   $('lb-prev').onclick = () => open(current - 1);
   $('lb-next').onclick = () => open(current + 1);
   $('lb').addEventListener('click', (e) => { if (e.target.id === 'lb-stage') close(); });
   document.addEventListener('keydown', (e) => {
-    if ($('lb').hidden) return;
+    if ($('lb').hidden || !$('wish').hidden || DailyDraw.isOpen()) return;
+    if (e.key === 'Tab') { // 鍵盤 Tab 只在大圖視窗裡面繞
+      const f = [...$('lb').querySelectorAll('button, a[href]')].filter((x) => x.getClientRects().length);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !$('lb').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !$('lb').contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') open(current - 1);
     if (e.key === 'ArrowRight') open(current + 1);
@@ -547,10 +558,11 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
     const i = shown.findIndex((p) => idOf(p.src) === h); if (i >= 0) open(i);
   }
 
-  fetch('images.json', { cache: 'no-cache' })
+  const listReady = fetch('images.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => [])
-    .then((list) => { all = list; renderChips(); render(true); openFromHash(); });
+    .then((list) => (Array.isArray(list) ? list : []));
+  listReady.then((list) => { all = list; renderChips(); render(true); openFromHash(); });
 
   // 瀏覽次數（免費計數服務；兩個都失敗就不顯示）
   const NS = 'ericson1617-seer-q-gallery', KEY = 'visits';
@@ -588,6 +600,7 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
 
   // ===== 每日一抽：共用模組 daily-draw/draw.js（個人網站也用同一份，改那裡兩邊一起變）=====
   DailyDraw.init({
+    list: listReady, // 跟圖片牆共用同一份 images.json，不用再下載一次
     toast,
     keepScrollLocked: () => !$('lb').hidden || !$('wish').hidden,
     onChange: ({ drawn, ready }) => { $('draw-dot').hidden = !ready || drawn; },
@@ -603,10 +616,13 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
   let wx = 12, dir = 1, curFr = 'stand', step = 0, stepT = 0, last = 0, pauseUntil = 0, hold = false, holdTimer = 0;
   const SPEED = 42; // 每秒走幾像素
   function setFrame(n) { if (curFr !== n) { curFr = n; seerImg.src = FR[n]; } }
-  function maxX() {
+  // 可以走到的最右邊（許願池按鈕左邊）；只在視窗大小改變時重算，不用每一格都量版面
+  let mx = 24;
+  function measure() {
     const fab = document.querySelector('.fabs').getBoundingClientRect();
-    return Math.max(24, Math.min(innerWidth, fab.left) - seer.offsetWidth - 14);
+    mx = Math.max(24, Math.min(innerWidth, fab.left) - seer.offsetWidth - 14);
   }
+  const maxX = () => mx;
   function place() {
     seer.style.transform = `translateX(${wx.toFixed(1)}px)`;
     seerBody.style.transform = dir < 0 ? 'scaleX(-1)' : '';
@@ -633,12 +649,13 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
     setFrame('stand'); pauseUntil = performance.now() + 700;
   }
   function tick(t) {
+    requestAnimationFrame(tick);
     const dt = Math.min(64, t - (last || t)); last = t;
+    if (document.body.style.overflow === 'hidden' && !hold) return; // 有視窗蓋住畫面時先休息
     if (!hold) {
       if (t < pauseUntil) setFrame('stand');
       else {
         wx += dir * SPEED * dt / 1000;
-        const mx = maxX();
         if (wx >= mx) { wx = mx; dir = -1; pauseUntil = t + 900 + Math.random() * 1500; }
         else if (wx <= 8) { wx = 8; dir = 1; pauseUntil = t + 900 + Math.random() * 1500; }
         else if (Math.random() < dt / 9000) pauseUntil = t + 1500 + Math.random() * 2500; // 偶爾停下來發呆
@@ -647,63 +664,80 @@ footer .wrap { padding-block: 20px 140px; display: flex; flex-wrap: wrap; gap: 8
       }
     }
     place();
-    requestAnimationFrame(tick);
   }
   seer.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') greet(false); });
   seer.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && $('draw').hidden) setTimeout(() => { if (!seer.matches(':hover')) release(); }, 500); });
   seer.addEventListener('click', (e) => {
     clearTimeout(holdTimer); hold = true; bubble.hidden = true; setFrame('happy'); openDraw();
   });
-  addEventListener('resize', () => { wx = Math.min(wx, maxX()); place(); if (!bubble.hidden) placeBubble(); });
+  measure(); addEventListener('load', measure);
+  addEventListener('resize', () => { measure(); wx = Math.min(wx, maxX()); place(); if (!bubble.hidden) placeBubble(); });
   if (reduce) { wx = 8; place(); }
   else requestAnimationFrame(tick);
   // 今天還沒抽的話，開場打個招呼
   setTimeout(() => { if (!hold && !load() && all.length && $('draw').hidden) say('嗨！記得<b>每日一抽</b>喔～', 3500); }, 2500);
 
   // ===== 整片星空背景：閃爍的星星＋偶爾劃過的流星 =====
-  const cv = $('sky'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, stars = [], meteors = [], nextMeteor = 0, sky = null;
+  // 效能：天空漸層和星雲畫在底下那張畫布，只在視窗大小改變時畫一次；
+  // 上面那張只畫星星（先做好的小光點貼上去）和流星，每秒最多 30 格，有視窗蓋住畫面或分頁在背景時就暫停
+  const bgCv = $('sky-bg'), bgx = bgCv.getContext('2d'), cv = $('sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, stars = [], sprites = {}, meteors = [], nextMeteor = 0, lastPaint = 0;
+  const PH = Array.from({ length: 8 }, () => ({ p: Math.random() * 6.28, k: Math.random() * .8 + .4 })); // 8 種閃爍節奏
+  function sprite(col, rad, r) { // 一顆星的小圖
+    const d = Math.ceil(rad * 2 + 2), c = document.createElement('canvas'); c.width = c.height = d * r;
+    const x = c.getContext('2d'); x.scale(r, r); x.fillStyle = col; x.beginPath(); x.arc(d / 2, d / 2, rad, 0, 6.283); x.fill();
+    return { c, d };
+  }
   function resize() {
     const r = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
-    sky = ctx.createLinearGradient(0, 0, 0, H);
+    W = innerWidth; H = innerHeight;
+    for (const [c, x] of [[bgCv, bgx], [cv, ctx]]) { c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }
+    const sky = bgx.createLinearGradient(0, 0, 0, H);
     sky.addColorStop(0, '#141B5D'); sky.addColorStop(.55, '#0E1250'); sky.addColorStop(1, '#090A2C');
-    stars = Array.from({ length: Math.round(W * H / 4200) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.3 + .3, p: Math.random() * 6.28, k: Math.random() * .8 + .4,
-      c: Math.random() < .12 ? '#F6BE3A' : Math.random() < .2 ? '#A9C4FF' : '#FFFFFF' }));
-    if (reduce) paint(0);
-  }
-  function nebula(x, y, rad, col) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  }
-  function paint(t) {
-    ctx.globalAlpha = 1; ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    bgx.fillStyle = sky; bgx.fillRect(0, 0, W, H);
+    const nebula = (x, y, rad, col) => { const g = bgx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); bgx.fillStyle = g; bgx.fillRect(0, 0, W, H); };
     nebula(W * .15, H * .25, Math.max(W, H) * .45, 'rgba(90,70,200,.18)');
     nebula(W * .85, H * .75, Math.max(W, H) * .5, 'rgba(40,120,220,.14)');
+    sprites = {};
+    stars = Array.from({ length: Math.round(W * H / 4200) }, (_, i) => {
+      const col = Math.random() < .12 ? '#F6BE3A' : Math.random() < .2 ? '#A9C4FF' : '#FFFFFF', s = Math.round((Math.random() * 1.3 + .3) * 4) / 4;
+      const key = col + s; if (!sprites[key]) sprites[key] = sprite(col, s, r);
+      return { x: Math.random() * W, y: Math.random() * H, sp: sprites[key], g: i % PH.length };
+    }).sort((a, b) => a.g - b.g);
+    paint(performance.now());
+  }
+  function paint(t) {
+    ctx.clearRect(0, 0, W, H);
+    let g = -1;
     for (const s of stars) {
-      ctx.globalAlpha = reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * s.k + s.p));
-      ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, 6.283); ctx.fill();
+      if (s.g !== g) { g = s.g; ctx.globalAlpha = reduce ? .75 : .3 + .6 * Math.abs(Math.sin(t / 1000 * PH[g].k + PH[g].p)); }
+      ctx.drawImage(s.sp.c, s.x - s.sp.d / 2, s.y - s.sp.d / 2, s.sp.d, s.sp.d);
     }
     if (reduce) return;
     if (t > nextMeteor) {
       const len = 140 + Math.random() * 160, ang = Math.PI * (0.72 + Math.random() * 0.08);
-      meteors.push({ x: W * (.35 + Math.random() * .75), y: -20 + Math.random() * H * .35, vx: Math.cos(ang) * 11, vy: Math.sin(ang) * 11, len, life: 1 });
+      meteors.push({ x: W * (.35 + Math.random() * .75), y: -20 + Math.random() * H * .35, vx: Math.cos(ang) * 22, vy: Math.sin(ang) * 22, len, life: 1 });
       nextMeteor = t + 1800 + Math.random() * 4200;
     }
     meteors = meteors.filter((m) => m.life > 0 && m.y < H + 200);
     for (const m of meteors) {
-      m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+      m.x += m.vx; m.y += m.vy; m.life -= 0.024;
       const n = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / n * m.len, ty = m.y - m.vy / n * m.len;
-      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
-      g.addColorStop(0, 'rgba(255,245,210,1)'); g.addColorStop(.25, 'rgba(246,190,58,.55)'); g.addColorStop(1, 'rgba(120,150,255,0)');
-      ctx.globalAlpha = Math.min(1, m.life * 1.5); ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      const lg = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      lg.addColorStop(0, 'rgba(255,245,210,1)'); lg.addColorStop(.25, 'rgba(246,190,58,.55)'); lg.addColorStop(1, 'rgba(120,150,255,0)');
+      ctx.globalAlpha = Math.min(1, m.life * 1.5); ctx.strokeStyle = lg; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
       ctx.fillStyle = '#FFF6DC'; ctx.beginPath(); ctx.arc(m.x, m.y, 2, 0, 6.283); ctx.fill();
     }
   }
-  function loop(t) { paint(t); requestAnimationFrame(loop); }
-  resize(); addEventListener('resize', resize);
+  const covered = () => document.body.style.overflow === 'hidden'; // 大圖、許願池、每日一抽打開時
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (t - lastPaint < 33 || covered()) return;
+    lastPaint = t; paint(t);
+  }
+  let resizeT = 0;
+  resize(); addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(resize, 120); });
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
