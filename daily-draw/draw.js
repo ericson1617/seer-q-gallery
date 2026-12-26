@@ -4,6 +4,7 @@
  *   <link rel="stylesheet" href="/seer-q-gallery/daily-draw/draw.css">
  *   <script src="/seer-q-gallery/daily-draw/draw.js"></script>
  *   DailyDraw.init({ ...選項 }); DailyDraw.open();
+ *   選項 list：可傳入已經下載好的圖片清單（或它的 Promise），就不會再下載一次 images.json。
  * 角色池＝賽爾號Q版圖庫 images.json 的全部圖片；抽到的結果存在瀏覽器（同一個網域共用，所以兩個網站當天抽到的是同一隻）。
  */
 (() => {
@@ -176,9 +177,10 @@
       const text = `我今天在「${opts.siteName || '賽爾號Q版圖庫'}」抽到了「${pick.p.title}」，它對我說：「${pick.d.quote}」 ${location.origin + location.pathname}#draw`;
       try { navigator.clipboard.writeText(text).then(() => toast('已複製，快分享給朋友吧！'), () => toast(text)); } catch (e) { toast(text); }
     };
-    fetch(abs('images.json'), { cache: 'no-cache' })
+    // 頁面已經下載過 images.json 的話（傳 list 進來），就直接用，不重複下載
+    (o.list ? Promise.resolve(o.list).catch(() => []) : fetch(abs('images.json'), { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [])
+      .catch(() => []))
       .then((list) => { all = Array.isArray(list) ? list : []; changed(); if (location.hash === '#draw') open(); refreshAvailability(); });
   }
 

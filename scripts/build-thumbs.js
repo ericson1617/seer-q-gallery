@@ -27,6 +27,11 @@ const SIZES = { xs: 360, s: 600, m: 1400 }; // xs/s = 圖片牆（依螢幕挑�
       p[k] = `thumbs/${file}`;
     }
   }
+  // 刪掉已經用不到的舊縮圖（圖片換新或改名後留下的），發布出去的網站就不會帶著多餘檔案
+  const used = new Set(list.flatMap((p) => Object.keys(SIZES).map((k) => p[k] && path.basename(p[k]))).filter(Boolean));
+  let removed = 0;
+  for (const f of fs.readdirSync(OUT)) if (!used.has(f)) { fs.unlinkSync(path.join(OUT, f)); removed++; }
+  if (removed) console.log(`清掉 ${removed} 個舊縮圖`);
   fs.writeFileSync(listPath, JSON.stringify(list, null, 1) + '\n');
   const total = fs.readdirSync(OUT).reduce((n, f) => n + fs.statSync(path.join(OUT, f)).size, 0);
   console.log(`縮圖完成：${list.length} 張，thumbs/ 共 ${(total / 1048576).toFixed(1)} MB`);
