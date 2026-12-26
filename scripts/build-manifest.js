@@ -18,15 +18,29 @@ function walk(dir) {
   });
 }
 
-function addedTime(file) {
-  // 優先用 git 第一次加入的時間；沒有 git 就用檔案修改時間
+// 每張圖第一次加進 git 的時間（改名的話沿用改名前的時間）。
+// 一次讀完整段 git 紀錄，不再每張圖各跑一次 git log --follow（圖多了以後那樣要好幾分鐘）。
+function gitAddedTimes() {
+  const times = new Map();
   try {
-    const out = execSync(`git log --diff-filter=A --follow --format=%ct -- "${file}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString().trim().split('\n').pop();
-    if (out) return Number(out) * 1000;
-  } catch (e) { /* ignore */ }
-  return fs.statSync(file).mtimeMs;
+    const out = execSync('git -c core.quotepath=off log --reverse -M --format=%x01%ct --name-status -z -- images',
+      { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }).toString();
+    const tok = out.split('\0');
+    let t = 0;
+    for (let i = 0; i < tok.length; i++) {
+      let x = tok[i];
+      if (x.startsWith('\x01')) { t = Number(x.slice(1)) * 1000; continue; }
+      x = x.replace(/^\n/, '');
+      if (!x) continue;
+      const st = x[0];
+      if (st === 'R' || st === 'C') { const from = tok[++i], to = tok[++i]; if (!times.has(to)) times.set(to, times.get(from) || t); }
+      else { const f = tok[++i]; if (st === 'A' && !times.has(f)) times.set(f, t); }
+    }
+  } catch (e) { /* 沒有 git 就用檔案修改時間 */ }
+  return times;
 }
+const ADDED = gitAddedTimes();
+const addedTime = (file) => ADDED.get(path.relative(ROOT, file).split(path.sep).join('/')) || fs.statSync(file).mtimeMs;
 
 const list = walk(IMG_DIR).map((file) => {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
